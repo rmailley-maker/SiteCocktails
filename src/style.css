@@ -1,0 +1,30 @@
+nav ul, nav ul  {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+nav ul li a {
+    margin: 10px;
+    padding: 10px;
+}
+nav, nav ul li a {
+    border: black solid 2px;
+}
+li>* {
+    display: inline-block;
+}
+
+a, a:visited {
+    text-decoration: none;
+    color: black;
+}
+
+a:hover {
+    background-color: grey;
+    color: white;
+}
+
+li>p {
+    font-weight: bold;
+}
