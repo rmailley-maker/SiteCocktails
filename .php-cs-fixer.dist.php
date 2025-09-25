@@ -1,15 +1,12 @@
-
 <?php
 
-$finder = PhpCsFixer\Finder::create()
-    ->exclude('src/resources')
-    ->in(__DIR__);
+$finder = (new PhpCsFixer\Finder())
+    ->in(__DIR__)
+;
 
-$config = new PhpCsFixer\Config();
-return $config
+return (new PhpCsFixer\Config())
     ->setRules([
-        '@PSR12' => true
+        '@Symfony' => true,
     ])
     ->setFinder($finder)
-    ->setUsingCache(true)
-    ->setRiskyAllowed(true);
+;
