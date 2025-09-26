@@ -1,0 +1,24 @@
+La célèbre liste de course que vous aimez tant: 23% pertinente,
+15% je ne sais pas ce que je raconte, 34% j'ai halluciné comme une IA
+la moitié des points, 11% je ne la tiens jamais à jour donc bon, hein....
+ah et 38% je ne sais pas faire un pourcentage cohérent:
+
+- couper les lignes à 79 caractères (pas trouvé de solution pour le moment,
+  php-cs-fixer ne propose pas cette option, peut-être .editorconfig ?)
+- automatiser l'exécution de php-cs-fixer à chaque sauvegarde de fichier
+- régler ces endlines intempestifs en fin de fichier
+- espacer la première ligne de commit d'un saut de ligne (2ième ligne vide)
+- corriger la casse irrégulière des fichiers .php
+- placer les fichiers de bibliothèque (non-vues) dans leur dossier (src/lib ?)
+- utiliser un style de doc en particulier ? Le style javadoc est trop laborieux
+  à écrire, je préfère le style succinct d'ocaml par exemple donc j'ai commencé
+  à documenter dans ce style, perso. Voir [opceb][1] pour un exemple de
+  rédaction possible.
+- ne pas mélanger code et présentation (par exemple dans Recette.php)
+- ne pas utiliser global, surtout dans une classe
+- passer de l'utilisation de classes à des espaces de nom à la place
+- résoudre le warning dans les tests unitaires
+- ne pas utiliser include mais require_once à chaque fois (sauf dans les vues
+  si nécessaire)
+
+[opceb]: https://cs3110.github.io/textbook/chapters/correctness/function_docs.html
