@@ -1,5 +1,10 @@
 <?php
 session_start();
+if (isset($_GET['recherche'])) {
+  $champDeRecherche = $_GET['recherche'];
+} else {
+  $champDeRecherche = '';
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -19,10 +24,12 @@ session_start();
           <li><a href="?page=navigation">Navigation</a></li>
           <li><a href="?page=recettesPreferees">Recettes</a></li>
           <li>
-            <p>Recherche&nbsp;:</p>
-            <form action="#" method="POST">
-              <input name="recherche" type="text"/>
-              <input type="submit" value="Rechercher"/>
+            <label for="recherche">Recherche&nbsp;:</label>
+            <form action="#" method="GET">
+              <input type="text" name="recherche" id="recherche"
+                     value="<?php echo $champDeRecherche; ?>" />
+              <input type='hidden' name='page' value='recherche' />
+              <input type="submit" value="Rechercher" />
             </form>
           </li>
           <li>zone de connexion</li>
@@ -30,17 +37,16 @@ session_start();
       </nav>
     </header>
     <main>
-<?php
-$pagesPossibles = ['navigation', 'recettesPreferees'];
+<?php $pagesPossibles = ['navigation', 'recettesPreferees', 'recherche'];
 if (isset($_GET['page'])) {
   if (in_array($_GET['page'], $pagesPossibles)) {
     include $_GET['page'].'.php';
-  }
-} else {?>
+  } else { ?>
+      <h1>Erreur 404&nbsp;: Page non trouv&eacute;e</h1>
+<?php }
+  } else { ?>
       <h1>Bienvenue sur le site de cocktails</h1>
-<?php
-}
-?>
+<?php } ?>
     </main>
     <footer>&copy;Cocktails by Rudy, Thomas et Ken</footer>
   </body>
