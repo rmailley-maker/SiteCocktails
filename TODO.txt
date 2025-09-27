@@ -6,7 +6,6 @@ ah et 38% je ne sais pas faire un pourcentage cohérent:
 - couper les lignes à 79 caractères (pas trouvé de solution pour le moment,
   php-cs-fixer ne propose pas cette option, peut-être .editorconfig ?)
 - automatiser l'exécution de php-cs-fixer à chaque sauvegarde de fichier
-- régler ces endlines intempestifs en fin de fichier
 - espacer la première ligne de commit d'un saut de ligne (2ième ligne vide)
 - corriger la casse irrégulière des fichiers .php
 - placer les fichiers de bibliothèque (non-vues) dans leur dossier (src/lib ?)
