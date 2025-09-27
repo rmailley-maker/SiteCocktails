@@ -1,7 +1,5 @@
 <?php
-include 'resources/Donnees.inc.php';
-include_once 'lib/Recette.php';
-include_once 'lib/Ingredient.php';
+require_once 'lib/Cocktail.php';
 $filAriane = [];
 $sousCategories = [];
 if (isset($_GET['categorieCourante'])) {
@@ -12,7 +10,7 @@ if (isset($_GET['categorieCourante'])) {
 } else {
   $categorieCourante = 'Aliment';
 }
-$ing = new Ingredient($categorieCourante);
+$ing = new Cocktail\Ingredient($categorieCourante);
 $filAriane[] = $categorieCourante;
 $sousCategories = $ing->getSousCategorie();
 

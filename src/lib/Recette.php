@@ -1,4 +1,7 @@
 <?php
+
+namespace Cocktail;
+
 include 'resources/Donnees.inc.php';
 include 'Ingredient.php';
 
