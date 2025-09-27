@@ -13,11 +13,11 @@ class Recette
 
   /***
    *
-   * @param $ingredient
+   * @param $categorie
    * @return array avec toutes les indices des recettes possédant l'ingrédient passé en paramètre ou ayant des
    * ingrédients dont les super-catégories sont l'ingrédient recherché.
    */
-  public static function getRecettesPossedantIngredient($ingredient)
+  public static function getRecettesPossedantIngredient($categorie)
   {
     global $Recettes;
     $res = [];
@@ -32,7 +32,7 @@ class Recette
         $lesSuperCategories = $ingredientObjet->getToutesSuperCategorie();
         // Si dans toutes les super-catégories, il y a l'ingrédient recherché on met la recette dans
         // le tableau 'res'.
-        if (in_array($ingredient, $lesSuperCategories)) {
+        if (in_array($categorie, $lesSuperCategories)) {
           $res[$indRecette] = $indRecette;
         }
       }
