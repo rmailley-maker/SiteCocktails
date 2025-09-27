@@ -11,8 +11,13 @@ nav ul li a {
 nav, nav ul li a {
     border: black solid 2px;
 }
+
 li>* {
     display: inline-block;
+}
+
+main {
+    margin: 2%;
 }
 
 a, a:visited {
@@ -27,4 +32,26 @@ a:hover {
 
 li>p {
     font-weight: bold;
+}
+
+#grille-recettes {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.recette {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid black;
+    padding: 1rem;
+}
+
+.recette > * {
+    margin-bottom: 1rem;
+}
+
+.recette > img {
+    max-width: 8rem;
 }
