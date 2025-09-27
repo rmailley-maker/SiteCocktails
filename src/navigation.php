@@ -1,7 +1,7 @@
 <?php
 include 'resources/Donnees.inc.php';
-include 'Recette.php';
-include_once 'Ingredient.php';
+include_once 'lib/Recette.php';
+include_once 'lib/Ingredient.php';
 $filAriane = [];
 $sousCategories = [];
 if (isset($_GET['categorieCourante'])) {
