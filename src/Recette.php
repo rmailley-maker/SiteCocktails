@@ -76,20 +76,6 @@ class Recette
   }
 
   /***
-   * @return array|mixed avec tous les titres des recettes disponibles dans le fichier de données.
-   */
-  public static function getTitreDeToutesLesRecettes()
-  {
-    global $Recettes;
-    $titresRecettesExistantes = [];
-    foreach ($Recettes as $recette) {
-      $titresRecettesExistantes[$recette['titre']] = $recette['titre'];
-    }
-
-    return $titresRecettesExistantes;
-  }
-
-  /***
    * Fonction qui permet l'affichage d'une recette
    * @param boolean $detaille qui permet de préciser si on veut soit un affichage synthétique soit
    * un affichage détaillé du cocktail. Si on est dans un affichage synthétique, il faut que le titre soit un lien
