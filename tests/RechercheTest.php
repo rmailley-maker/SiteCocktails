@@ -2,9 +2,7 @@
 
 require_once 'src/lib/Cocktail.php';
 
-use Cocktail\Recherche\ExceptionRechercheIngredientInvalide;
-use Cocktail\Recherche\ExceptionRechercheIngredientMalCite;
-use Cocktail\Recherche\ExceptionRechercheIngredientVide;
+use Cocktail\Recherche\ExceptionRechercheCitationNonTerminee;
 use PHPUnit\Framework\TestCase;
 
 use function Cocktail\Recherche\lireCriteresDeRecherche as R;
@@ -13,91 +11,100 @@ final class LireCriteresDeRechercheTest extends TestCase
 {
   public function testCritereVide()
   {
-    $this->assertSame([[], []], R(''));
-    $this->assertSame([[], []], R("   \t   \n "));
+    $this->assertSame([[], [], []], R(''));
+    $this->assertSame([[], [], []], R('     '));
   }
 
-  public function testCritereDesireSansQuote()
+  public function testCritereDesireSansCitation()
   {
-    $this->assertSame([['citron'], []], R('citron'));
-    $this->assertSame([['citron'], []], R(" \n \t citron \t \n "));
+    $this->assertSame([['Citron'], [], []], R('Citron'));
+    $this->assertSame([['Citron'], [], []], R('   Citron   '));
     $this->assertSame(
-      [['citron', 'noix'], []],
-      R(" \n \t citron \t noix \n "));
+      [['Citron'], [], ['Cidre', 'de', 'pommes']],
+      R('  Citron  Cidre de pommes '));
+    $this->assertSame(
+      [['Citron', 'Limonade'], [], ['Cidre', 'de', 'pommes']],
+      R('  Citron  Cidre de Limonade pommes '));
   }
 
-  public function testCritereDesireAvecQuote()
+  public function testCritereDesireAvecCitation()
   {
     $this->assertSame(
-      [['citron vert'], []],
-      R(" \n \t\"citron vert\" \t \n "));
+      [['Citron vert'], [], []], R('  "Citron vert"  '));
     $this->assertSame(
-      [['citron vert', 'noix + fromage'], []],
-      R(" \n \t\"citron vert\" \t \n  \"noix + fromage\""));
+      [['Citron vert', 'Framboise'], [], ['noix + fromage']],
+      R('  "Citron vert"   "Framboise" "noix + fromage" '));
+    $this->assertSame(
+      [['Citron vert', 'Framboise'], [], ['noix + fromage']],
+      R('  "Citron vert"   "Framboise""noix + fromage" '));
+    $this->assertSame(
+      [['Citron vert', 'Framboise', 'Citron'], [], ['noix + fromage']],
+      R('  "Citron vert"   "Framboise""noix + fromage"Citron '));
   }
 
-  public function testCritereDesireAvecPlusSansQuote()
+  public function testCritereDesireAvecPlusSansCitation()
   {
-    $this->assertSame([['citron'], []], R('+citron'));
+    $this->assertSame([['Citron'], [], []], R('+Citron'));
     $this->assertSame(
-      [['citron', 'noix'], []],
-      R('+citron +noix'));
+      [['Citron', 'Limonade'], [], []], R('  +Citron   +Limonade '));
+    $this->assertSame(
+      [['Citron', 'Limonade'], [], ['Citron+Limonade']],
+      R('+Citron +Limonade +Citron+Limonade '));
   }
 
-  public function testCritereDesireAvecPlusAvecQuote()
+  public function testCritereDesireAvecPlusAvecCitation()
   {
-    $this->assertSame([['citron vert'], []], R('+"citron vert"'));
+    $this->assertSame([['Citron vert'], [], []], R('+"Citron vert"'));
     $this->assertSame(
-      [['citron vert', 'noix + fromage'], []],
-      R('+"citron vert"  "noix + fromage"'));
+      [['Citron vert', 'Limonade'], [], ['noix + fromage']],
+      R('+"Citron vert"  "noix + fromage" +Limonade'));
+    $this->assertSame(
+      [['Citron vert', 'Limonade'], [], ['noix + fromage']],
+      R('+"Citron vert"  "noix + fromage"+Limonade'));
   }
 
-  public function testCritereProscritSansQuote()
+  public function testCritereProscritSansCitation()
   {
-    $this->assertSame([[], ['citron']], R('-citron'));
-    $this->assertSame([[], ['citron', 'noix']], R("\t -citron -noix \n"));
+    $this->assertSame([[], ['Citron'], []], R('-Citron'));
+    $this->assertSame([[], ['Citron'], ['sushi']], R('  -Citron  -sushi  '));
   }
 
-  public function testCritereProscritAvecQuote()
+  public function testCritereProscritAvecCitation()
   {
-    $this->assertSame([[], ['citron vert']], R('-"citron vert"'));
     $this->assertSame(
-      [[], ['citron vert', 'noix + fromage']],
-      R("\n \t  -\"citron vert\"  \n -\"noix + fromage\" \t"));
+      [[], ['Citron vert'], []],
+      R('-"Citron vert"'));
+    $this->assertSame(
+      [[], ['Citron vert', 'Framboise'], ['noix + fromage']],
+      R(' -"Citron vert" -Framboise -"noix + fromage"'));
   }
 
   public function testMixDeCriteres()
   {
     $this->assertSame(
-      [['piment rouge ++', 'paprika', 'tomate/cerise'],
-        ['citron - vert que ça', 'eau']],
-      R('  -"citron - vert que ça" "piment rouge ++" -eau  +paprika tomate/cerise'));
+      [['Limonade'],
+        ['Citron vert', 'Eau', 'Lait'],
+        ['piment', 'rouge', '+"', 'tomate/cerise']],
+      R('  -"Citron vert" "piment" rouge ++" -Eau -"Lait"  +Limonade tomate/cerise'));
   }
 
-  public function testRechercheIngredientVide()
+  public function testRechercheCitationNonTerminee()
   {
-    $this->expectException(ExceptionRechercheIngredientVide::class);
-    R('+');
-    R(' + ');
-    R(' - ');
-    R('""');
-    R('+""');
-    R('-""');
+    $this->assertSame(
+      [[], [], ['Citron"']],
+      R('Citron"'));
+    $this->expectException(ExceptionRechercheCitationNonTerminee::class);
+    R('"Citronvert ');
+    R('"Jus de Citron" -Framboise "Citron vert Eau');
   }
 
-  public function testRechercheIngredientInvalide()
+  public function testExemplesSujet()
   {
-    $this->expectException(ExceptionRechercheIngredientInvalide::class);
-    R('citron+');
-    R('citron-vert');
-    R('citron"vert');
-  }
-
-  public function testRechercheIngredientMalCite()
-  {
-    $this->expectException(ExceptionRechercheIngredientMalCite::class);
-    R('"citron');
-    R('citron"');
-    R('citron""');
+    $this->assertSame(
+      [['Jus de fruits', 'Sel'], ['Whisky'], []],
+      R('"Jus de fruits" +Sel -Whisky'));
+    $this->assertSame(
+      [['Jus de fruits', 'Sel'], ['Whisky'], []],
+      R('"Jus de fruits" +Sel -Whisky'));
   }
 }
