@@ -27,7 +27,7 @@ if (isset($_GET['recherche'])) {
             <label for="recherche">Recherche&nbsp;:</label>
             <form action="#" method="GET">
               <input type="text" name="recherche" id="recherche"
-                     value="<?php echo $champDeRecherche; ?>" />
+                     value="<?php echo htmlspecialchars($champDeRecherche); ?>" />
               <input type='hidden' name='page' value='recherche' />
               <input type="submit" value="Rechercher" />
             </form>
