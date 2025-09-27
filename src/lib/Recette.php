@@ -44,13 +44,14 @@ class Recette
     return $res;
   }
 
+  // TODO: repasser en private. J'ai besoin de l'index dans src/recherche.php.
   /***
    * permet d'obtenir des informations à propos d'un cocktail.
    * @param $informationNecessaire string qui permet de spécifier l'information grâce à l'indice dans le tableau.
    * Par exemple, on peut récupérer les ingrédients à l'indice "index" au deuxième niveau du tableau $Recettes.
    * @return array|mixed qui contient les informations.
    */
-  private function getInformations($informationNecessaire)
+  public function getInformations($informationNecessaire)
   {
     global $Recettes;
     $information = [];
@@ -84,8 +85,10 @@ class Recette
    * un affichage détaillé du cocktail. Si on est dans un affichage synthétique, il faut que le titre soit un lien
    * vers l'affichag détaillé. Si on est dans un affichage détaillé, il faut la liste des ingrédients détaillée,
    * la préparation du cocktail et le titre du cocktail n'est plus un lien.
+   * @param $scoreCorrespondance score de pertinence de la recette lors de
+   * son affichage dans le cadre d'une recherche.
    */
-  public function getAffichage($detaille)
+  public function getAffichage($detaille, $scoreCorrespondance = null)
   {
     $titreRecette = $this->getTitre();
     // Si on veut l'affichage détaillé, les ingrédients détaillés se récupère à l'indice "ingredients".
@@ -95,12 +98,15 @@ class Recette
       $ingredients = $this->getInformations('index');
     }
     ?>
-    <div>
+    <div class="recette">
       <?php if ($detaille) { ?>
       <h2><?php echo $titreRecette; ?></h2>
       <?php } else { ?>
       <a href="?titre=<?php echo str_replace(' ', '_', $titreRecette); ?>">
-        <?php echo $titreRecette; ?>
+        <?php echo $titreRecette;
+        if (null !== $scoreCorrespondance) {
+          printf(' - Correspondance: %3.2f%%', $scoreCorrespondance);
+        } ?>
       </a>
       <?php } ?>
       <img src="<?php echo $this->getNomImage(); ?>"
