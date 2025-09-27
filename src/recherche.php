@@ -38,17 +38,38 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
   $indicesRecettes = [];
   // TODO: que faire en cas de collision ?
   //       (ingrédient désiré et proscrit à la fois)
-  foreach (array_merge($ingredientsDesires, $ingredientsProscrits) as $ingredient) {
+  foreach ($ingredientsDesires as $ingredient) {
     $indicesRecettesCourants = Cocktail\Recette::getRecettesPossedantIngredient($ingredient);
     $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
   }
+  require_once 'resources/Donnees.inc.php';
+  // TODO:
+  // Créer un tableau par différenciation c'est moche, il faudrait une fonction
+  // dans lib/Recette.php pour chercher les recettes sans ingrédient(s) donnés.
+  $recettesProscrites = $Recettes;
+  foreach ($recettesProscrites as $indiceRecette => $recette) {
+    if (isset($recette['index'])) {
+      foreach ($ingredientsProscrits as $ingredient) {
+        if (in_array($ingredient, $recette['index'])) {
+          unset($recettesProscrites[$indiceRecette]);
+        }
+      }
+    }
+  }
+  $indicesRecettes = array_merge($indicesRecettes, array_keys($recettesProscrites));
+  // TODO: trier par ordre de correspondance
   foreach ($indicesRecettes as $indiceRecette) {
     $recette = new Cocktail\Recette($indiceRecette);
     $ingredientsRecette = $recette->getInformations('index');
     $intersectionDesire = array_intersect($ingredientsDesires, $ingredientsRecette);
-    $intersectionProscrite = array_intersect($ingredientsProscrits, $ingredientsRecette);
+    $intersectionProscrite = 0;
+    foreach ($ingredientsProscrits as $ingredient) {
+      if (!in_array($ingredient, $ingredientsRecette)) {
+        ++$intersectionProscrite;
+      }
+    }
     // TODO: vérifier risque de division par 0 ?
-    $score = (count($intersectionDesire) + count($intersectionProscrite)) / (count($ingredientsDesires) + count($ingredientsProscrits));
+    $score = (count($intersectionDesire) + $intersectionProscrite) / (count($ingredientsDesires) + count($ingredientsProscrits));
     // TODO: bien comprendre les scores à 0% (relire Donnees.inc.php)
     if (0 == $score) {
       continue;
