@@ -6,8 +6,8 @@
 // La fonction principale de cet espace est [lireCriteresDeRecherche].
 //
 // Le code est arrangé comme un simple analyseur lexical (lexer) et
-// syntaxique (parser), ainsi les fonctions préfixées [initiale*] sont
-// utilisés par le lexer pour identifier les caractères un à un alors que
+// syntaxique (parser): les fonctions préfixées [initiale*] sont
+// utilisées par le lexer pour identifier les caractères un à un alors que
 // celles préfixées [cherche*] permettent l'avancée jusqu'au prochain
 // jeton (token). Les fonctions préfixées [extraire*] sont quant à elles
 // le cœur de l'analyseur syntaxique et permettent la lecture des ingrédients
@@ -17,49 +17,16 @@ namespace Cocktail\Recherche;
 
 require_once 'Exception.php';
 
-// L'ensemble des blancs ("whitespaces") est semblable à IFS en shell.
-const BLANCS = [' ', "\t", "\n"];
-const SPECIAUX = ['+', '-', '"'];
+// On laisse ces caractères dans un tableau si on veut un jour étendre
+// le code (blanc avec tabulation ou citation avec simple quote par exemple).
+const BLANCS = [' '];
+const CITATIONS = ['"'];
 
-// Classe de base pour toutes les exceptions pouvant être levée par ce module.
-class ExceptionRecherche extends \Cocktail\Exception\ExceptionCocktail
-{
-  public function __construct(
-    $message,
-    $code = 0,
-    ?Throwable $previous = null)
-  {
-    parent::__construct($message, $code, $previous);
-  }
-}
-
-// Voir [extraireIngredientSansCitation] et [extraireIngredientAvecCitation]
-// pour plus d'infos sur cette exception.
-class ExceptionRechercheIngredientVide extends ExceptionRecherche
-{
-  public function __construct(
-    $message,
-    $code = 0,
-    ?Throwable $previous = null)
-  {
-    parent::__construct($message, $code, $previous);
-  }
-}
-
+// Exception levée en cas de chaîne de recherche avec un nombre impair de
+// caractères de début ou de fin de citation.
+//
 // Voir [extraireIngredientAvecCitation] pour plus d'infos sur cette exception.
-class ExceptionRechercheIngredientInvalide extends ExceptionRecherche
-{
-  public function __construct(
-    $message,
-    $code = 0,
-    ?Throwable $previous = null)
-  {
-    parent::__construct($message, $code, $previous);
-  }
-}
-
-// Voir [extraireIngredientAvecCitation] pour plus d'infos sur cette exception.
-class ExceptionRechercheIngredientMalCite extends ExceptionRecherche
+class ExceptionRechercheCitationNonTerminee extends \Cocktail\Exception\ExceptionCocktail
 {
   public function __construct(
     $message,
@@ -85,48 +52,13 @@ function initialeEstUnBlanc($chaine)
   });
 }
 
-// Retourne [true] si l'initiale de [$chaine] est l'un des caractères spéciaux
-// utilisés pour la citation d'un critère de recherche, son ajout dans
-// la liste de recherche ou dans la liste noire, [false] sinon.
-function initialeEstSpeciale($chaine)
-{
-  return initialeEst($chaine, function ($c) {
-    return in_array($c, SPECIAUX);
-  });
-}
-
-// Retourne [true] si l'initiale de [$chaine] n'est ni un blanc, ni un
-// caractère spécial, [false] sinon.
-function initialeEstNonBlancNonSpeciale($chaine)
-{
-  return !initialeEstUnBlanc($chaine) && !initialeEstSpeciale($chaine);
-}
-
-// Retourne [true] si l'initiale de [$chaine] est un caractère de début ou de
-// fin de citation, [false] sinon.
+// Retourne [true] si l'initiale de [$chaine] est un caractère de début ou
+// de fin de citation d'un critère de recherche, [false] sinon.
 function initialeEstCitation($chaine)
 {
   return initialeEst($chaine, function ($c) {
-    return '"' === $c;
+    return in_array($c, CITATIONS);
   });
-}
-
-// Consomme récursivement les initiales de [$chaine] jusqu'à trouver un
-// caractère non blanc ou être arrivé en fin de chaîne.
-//
-// Cette fonction retourne [true] si un blanc a été consommé, [false] sinon.
-//
-// Attention: cette fonction effectue une mutation de [$chaine].
-function chercheProchainNonBlanc(&$chaine)
-{
-  $taille = strlen($chaine);
-  $i = 0;
-  while ($i < $taille && initialeEstUnBlanc($chaine[$i])) {
-    ++$i;
-  }
-  $chaine = substr($chaine, $i);
-
-  return 0 !== $i;
 }
 
 // Consomme l'initiale de [$chaine] ou ne fait rien si la chaîne est vide.
@@ -135,8 +67,38 @@ function chercheProchainNonBlanc(&$chaine)
 function chercheProchainCaractere(&$chaine)
 {
   $chaine = substr($chaine, 1);
+}
 
-  return $chaine;
+// Consomme récursivement les initiales de [$chaine] jusqu'à trouver un
+// caractère non blanc ou être arrivé en fin de chaîne.
+//
+// Attention: cette fonction effectue une mutation de [$chaine].
+function chercheProchainNonBlanc(&$chaine)
+{
+  while (initialeEstUnBlanc($chaine)) {
+    chercheProchainCaractere($chaine);
+  }
+}
+
+// Consomme [$chaine] caractère par caractère pour en extraire une
+// sous-chaîne tant que [$predicat] appliqué à la chaine évalue à [false],
+// puis applique [$postCondition] à [$chaine] si [$postCondition !== null].
+//
+// Attention: cette fonction effectue une mutation de [$chaine].
+// Attention: cette fonction peut lancer des exceptions si [$predicat]
+//            ou [$postCondition] en lève.
+function extraireChaineJusqua(&$chaine, $predicat, $postCondition = null)
+{
+  $sousChaine = '';
+  while ('' !== $chaine && !call_user_func($predicat, $chaine)) {
+    $sousChaine .= $chaine[0];
+    chercheProchainCaractere($chaine);
+  }
+  if (null !== $postCondition) {
+    $postCondition($chaine);
+  }
+
+  return $sousChaine;
 }
 
 // Consomme [$chaine] pour en extraire un nom d'ingrédient simple, non cité.
@@ -144,28 +106,10 @@ function chercheProchainCaractere(&$chaine)
 // Cette fonction lit un nom d'ingrédient jusqu'à la fin de chaîne ou jusqu'à
 // la lecture d'un blanc terminant le nom de l'ingrédient.
 //
-// Si le nom de l'ingrédient extrait est de taille nulle, une exception de
-// type [ExceptionRechercheIngredientVide] est levée.
-// Si le nom de l'ingrédient contient des caractères spéciaux ne pouvant
-// figurer que dans un nom d'ingrédient cité, une exception de type
-// [ExceptionRechercheIngredientInvalide] est levée.
-//
 // Attention: cette fonction effectue une mutation de [$chaine].
-// Attention: cette fonction lance des exceptions.
 function extraireIngredientSansCitation(&$chaine)
 {
-  $taille = strlen($chaine);
-  $i = 0;
-  while ($i < $taille && initialeEstNonBlancNonSpeciale($chaine[$i])) {
-    ++$i;
-  }
-  $ingredient = substr($chaine, 0, $i);
-  if (0 === strlen($ingredient)) {
-    throw new ExceptionRechercheIngredientVide('Ingredient vide dans la chaîne: '.$chaine);
-  }
-  $chaine = substr($chaine, $i);
-
-  return $ingredient;
+  return extraireChaineJusqua($chaine, __NAMESPACE__.'\initialeEstUnBlanc');
 }
 
 // Consomme [$chaine] pour en extraire un nom d'ingrédient cité.
@@ -173,64 +117,53 @@ function extraireIngredientSansCitation(&$chaine)
 // Cette fonction lit un nom d'ingrédient jusqu'à la fin de chaîne ou jusqu'à
 // la lecture d'un caractère de fin de citation.
 //
-// Si le nom de l'ingrédient extrait est de taille nulle, une exception de
-// type [ExceptionRechercheIngredientVide] est levée.
 // Si le nom de l'ingrédient n'est pas terminé par un caractère de fin de
-// citation, une exception de type [ExceptionRechercheIngredientMalCite] est
-// levée.
+// citation, une exception de type [ExceptionRechercheCitationNonTerminee]
+// est levée.
 //
 // Attention: cette fonction effectue une mutation de [$chaine].
 // Attention: cette fonction lance des exceptions.
 function extraireIngredientAvecCitation(&$chaine)
 {
-  $taille = strlen($chaine);
-  $i = 0;
-  while ($i < $taille && !initialeEstCitation($chaine[$i])) {
-    ++$i;
+  if (initialeEstCitation($chaine)) {
+    chercheProchainCaractere($chaine);
   }
-  if (!initialeEstCitation($chaine[$i])) {
-    throw new ExceptionRechercheIngredientMalCite('Citation fermante manquante dans la chaîne: '.$chaine);
-  }
-  $ingredient = substr($chaine, 0, $i);
-  if (0 === strlen($ingredient)) {
-    throw new ExceptionRechercheIngredientVide('Ingredient vide dans la chaîne: '.$chaine);
-  }
-  $chaine = substr($chaine, $i + 1);
 
-  return $ingredient;
+  return extraireChaineJusqua(
+    $chaine,
+    __NAMESPACE__.'\initialeEstCitation',
+    function (&$postChaine) {
+      if (!initialeEstCitation($postChaine)) {
+        throw new ExceptionRechercheCitationNonTerminee('Citation fermante manquante dans la chaîne: '.$postChaine);
+      }
+      chercheProchainCaractere($postChaine);
+    });
 }
 
 // Retourne un [array] des critères de recherche indiqués par [$chaine].
 //
-// Le tableau retourné est constitué de deux élements:
-// - un premier [array] des ingrédients désirés
-// - un second [array] des ingrédients à proscrire
+// Le tableau retourné est constitué de trois élements:
+// - un premier [array] contenant les ingrédients désirés
+// - un second [array] contenant les ingrédients à proscrire
+// - un troisième [array] contenant les ingrédients lus mais non trouvés dans
+//   le fichier de données de la hiérarchie des ingrédients
 //
-// Cette fonction peut lancer des exceptions de type
-// [ExceptionRechercheIngredientVide], [ExceptionRechercheIngredientInvalide]
-// ou [ExceptionRechercheIngredientMalCite] si [$chaine] est mal formée.
-// Pour plus de détails sur les conditions de génération de ces exceptions,
-// lire la doc des fonctions [extraireIngredientSansCitation] et
-// [extraireIngredientAvecCitation].
+// Cette fonction peut lancer une exception de type
+// [ExceptionRechercheCitationNonTerminee] si [$chaine] est mal formée.
 //
 // Attention: cette fonction lance des exceptions.
 function lireCriteresDeRecherche($chaine)
 {
   $ingredientsDesires = [];
   $ingredientsProscrits = [];
-  $tailleInitiale = strlen($chaine);
+  $ingredientsInexistants = [];
   while (true) {
-    $blancEstTrouve = chercheProchainNonBlanc($chaine);
-    $longueur = strlen($chaine);
-    if (!$blancEstTrouve && 0 !== $longueur && $longueur !== $tailleInitiale) {
-      throw new ExceptionRechercheIngredientInvalide('Début de nom d\'ingredient non précédé par un espace');
-    }
-    if (0 === $longueur) {
+    chercheProchainNonBlanc($chaine);
+    if ('' === $chaine) {
       break;
     }
     switch ($chaine[0]) {
       case '"':
-        $chaine = substr($chaine, 1);
         $ingredientsDesires[] = extraireIngredientAvecCitation($chaine);
         break;
       case '-':
@@ -241,7 +174,6 @@ function lireCriteresDeRecherche($chaine)
         }
         chercheProchainCaractere($chaine);
         if (initialeEstCitation($chaine)) {
-          chercheProchainCaractere($chaine);
           $tableauIngredients[] = extraireIngredientAvecCitation($chaine);
         } else {
           $tableauIngredients[] = extraireIngredientSansCitation($chaine);
@@ -252,6 +184,20 @@ function lireCriteresDeRecherche($chaine)
         break;
     }
   }
+  require __DIR__.'/../resources/Donnees.inc.php';
+  foreach ([&$ingredientsDesires, &$ingredientsProscrits] as &$tableau) {
+    foreach ($tableau as $index => $ingredient) {
+      if (!isset($Hierarchie[$ingredient])) {
+        $ingredientsInexistants[] = $ingredient;
+        unset($tableau[$index]);
+      }
+    }
+  }
 
-  return [$ingredientsDesires, $ingredientsProscrits];
+  // On réindexe les ingrédients pour faciliter l'écriture des tests unitaires
+  // échouants sur les l'ordre d'insertion initial altérés.
+  $ingredientsDesires = array_values($ingredientsDesires);
+  $ingredientsProscrits = array_values($ingredientsProscrits);
+
+  return [$ingredientsDesires, $ingredientsProscrits, $ingredientsInexistants];
 }
