@@ -105,7 +105,7 @@ class Recette
       <a href="?titre=<?php echo str_replace(' ', '_', $titreRecette); ?>">
         <?php echo $titreRecette;
         if (null !== $scoreCorrespondance) {
-          printf(' - Correspondance: %3.2f%%', $scoreCorrespondance);
+          printf(' - Correspondance: %3.0f%%', $scoreCorrespondance * 100.);
         } ?>
       </a>
       <?php } ?>
