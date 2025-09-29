@@ -13,5 +13,5 @@ check:
 # Configuration de l'environnement de développement PHP pour un système
 # linux basé sur debian (avec l'interpréteur du système).
 setup:
-	sudo apt install -y php-xml
+	sudo apt install -y php-xml composer
 	composer require --dev friendsofphp/php-cs-fixer phpunit/phpunit
