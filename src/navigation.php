@@ -1,5 +1,5 @@
 <?php
-require_once 'lib/Cocktail.php';
+require_once __DIR__.'/lib/Cocktail.php';
 $filAriane = [];
 $sousCategories = [];
 if (isset($_GET['categorieCourante'])) {
