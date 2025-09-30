@@ -32,7 +32,7 @@ if (isset($_GET['recherche'])) {
               <input type="submit" value="Rechercher" />
             </form>
           </li>
-          <li>zone de connexion</li>
+          <li><?php include_once 'zone_utilisateur.php'; ?></li>
         </ul>
       </nav>
     </header>

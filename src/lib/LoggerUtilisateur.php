@@ -2,6 +2,52 @@
 
 namespace LoggerUtilisateur;
 
+include_once __DIR__.'/../lib/Cocktail.php';
+include_once __DIR__.'/../resources/Utilisateur.inc.php';
+
+class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
+{
+  public function __construct(
+    $message,
+    $code = 0,
+    ?Throwable $previous = null)
+  {
+    parent::__construct($message, $code, $previous);
+  }
+}
+
+function inscrire($nomUtilisateur, $motDePasse)
+{
+  if (0 == strlen($nomUtilisateur)) {
+    throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
+  }
+  if (!est_nom_utilisateur_valide($nomUtilisateur)) {
+    throw new ExceptionUtilisateur("Le nom d'utilisateur est dans un format invalide");
+  }
+
+  global $utilisateur;
+
+  if ($utilisateur['login'] == $nomUtilisateur) {
+    throw new ExceptionUtilisateur('Un compte avec ce login existe déjà');
+  }
+  $nouvel_utilisateur = [
+    'login' => $nomUtilisateur,
+    'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
+    'nom' => '',
+    'prenom' => '',
+    'date_de_naissance' => '',
+  ];
+
+  $ecriture_reussi = file_put_contents(__DIR__.'/../resources/Utilisateur.inc.php',
+    '<?php $utilisateur='.
+    var_export($nouvel_utilisateur, true).
+    ';?>');
+
+  if (!$ecriture_reussi) {
+    throw new ExceptionUtilisateur("erreur d'écriture");
+  }
+}
+
 function est_nom_utilisateur_valide($nom_utilisateur): bool
 {
   // obligé de mettre != 0 car sinon ça retourne un entier et non un booléen
