@@ -1,7 +1,25 @@
 <?php
+
+use Cocktail\Recette;
+
 require_once __DIR__.'/lib/Cocktail.php';
 $filAriane = [];
 $sousCategories = [];
+// Si il y a l'indice 'recette' dans le tableau $_GET, cela correspond à l'affichage détaillée d'une recette.
+if (isset($_GET['recette'])) {
+  try {
+    $recette = new Recette($_GET['recette']);
+    $score = null;
+    // On vérifie si on a également le score de correspondance fourni. Si oui, on l'affiche.
+    if (isset($_GET['score'])) {
+      $score = $_GET['score'];
+    }
+    $recette->getAffichage(true, $score);
+  } catch (Cocktail\ExceptionRecetteInexistante $e) {
+    echo '<h2>Erreur 404: '.$e->getMessage().'</h2>';
+  }
+  exit(0);
+}
 if (isset($_GET['categorieCourante'])) {
   $categorieCourante = $_GET['categorieCourante'];
   if (isset($_SESSION['fil'])) {
@@ -15,7 +33,8 @@ $filAriane[] = $categorieCourante;
 $sousCategories = $ing->getSousCategorie();
 
 ?>
-  <div>
+<div class="container-principal">
+  <div class="parcours-categorie">
     <h3>Aliment courant</h3>
 <?php
 // construction de l'affichage du fil Ariane. On renverse la liste pour avoir en premier la première catégorie
@@ -34,7 +53,8 @@ $_SESSION['fil'] = $filAriane;
 foreach ($filAriane as $categorie) {
   $affichageFilAriane .= "<a href=\"?page=navigation&categorieCourante=$categorie\">".$categorie.'</a> / ';
 }
-echo $affichageFilAriane;
+// On souhaite retirer le dernier slash du fil ariane.
+echo rtrim($affichageFilAriane, ' / ');
 ?>
     <p>Sous-catégories&nbsp;:</p>
     <ul>
@@ -50,4 +70,18 @@ if (!empty($sousCategories)) {
 ?>
     </ul>
   </div>
+  <div id="grille-recettes">
+<?php
+$indicesRecettesAAfficher = Recette::getRecettesPossedantIngredients((array) $categorieCourante);
+foreach ($indicesRecettesAAfficher as $indiceRecette) {
+  try {
+    $recetteCourante = new Recette($indiceRecette);
+  } catch (Cocktail\ExceptionRecetteInexistante $e) {
+    echo 'Erreur 404: '.$e->getMessage();
+  }
+  $recetteCourante->getAffichage(false);
+}
+?>
+  </div>
+</div>
 <?php
