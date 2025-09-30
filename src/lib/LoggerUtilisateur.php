@@ -48,6 +48,25 @@ function inscrire($nomUtilisateur, $motDePasse)
   }
 }
 
+function connecter($nomUtilisateur, $motDePasse)
+{
+  global $utilisateur;
+
+  if(strlen($nomUtilisateur) == 0)
+      throw new ExceptionUtilisateur("le nom d'utilisateur est obligatoire");
+
+  if ($utilisateur['login'] != $nomUtilisateur) {
+    throw new ExceptionUtilisateur("Aucun compte avec ce login n'existe");
+  }
+  if (!password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+    throw new ExceptionUtilisateur('Mot de passe incorrect');
+  }
+
+  session_start();
+  $_SESSION['login'] = $nomUtilisateur;
+  $_SESSION['mot_de_passe'] = $motDePasse;
+}
+
 function est_nom_utilisateur_valide($nom_utilisateur): bool
 {
   // obligé de mettre != 0 car sinon ça retourne un entier et non un booléen

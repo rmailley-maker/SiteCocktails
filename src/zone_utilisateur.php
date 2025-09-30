@@ -2,30 +2,33 @@
 
 require_once __DIR__.'/lib/LoggerUtilisateur.php';
 
-$message = '';
+$reponseRenvoyee = '';
 
-if (isset($_POST['inscrire'])) {
-  try {
-    LoggerUtilisateur\inscrire($_POST['nom_utilisateur'], $_POST['mot_de_passe']);
-    $message = 'Inscription réussi !';
-  } catch (Exception $e) {
-    $message = 'Erreur : '.$e->getMessage();
+try {
+  if (isset($_POST['inscrire'])) {
+    LoggerUtilisateur\inscrire($_POST['login'], $_POST['mot_de_passe']);
+    $reponseRenvoyee = 'Inscription réussi !';
+  } elseif (isset($_POST['connecter'])) {
+    LoggerUtilisateur\connecter($_POST['login'], $_POST['mot_de_passe']);
   }
+} catch (Exception $e) {
+  $reponseRenvoyee = 'Erreur : '.$e->getMessage();
 }
+
+// TODO : mieux gérer le changement d'interface entre celle non-login et celle login
+
+if (isset($_SESSION['login'])) {
+  echo '<p>'.$_SESSION['login'].'</p>
+  <button type="submit">Profil</button>
+  <button type="submit">Se déconnecter</button>';
+} else {
+  include __DIR__.'/formulaire_utilisateur.html';
+  echo $reponseRenvoyee;
+}
+
 ?>
 
-<form method="post" action="#">
 
-    <label for="nom_utilisateur">Nom d'utilisateur&nbsp;:</label>
-    <input type="text" id="nom_utilisateur" name="nom_utilisateur"/>
-    <label for="mot_de_passe">Mot de passe&nbsp;:</label>
-    <input type="text" id="mot_de_passe" name="mot_de_passe"/>
-
-    <button type="submit" name="inscrire">M'inscrire</button>
-    <button type="submit" name="connecter">Me connecter</button>
-
-    <?php echo $message; ?>
-</form>
 
 
 
