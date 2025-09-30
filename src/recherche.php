@@ -45,7 +45,7 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
   // TODO: que faire en cas de collision ?
   //       (ingrédient désiré et proscrit à la fois)
   foreach ($ingredientsDesires as $ingredient) {
-    $indicesRecettesCourants = Cocktail\Recette::getRecettesPossedantIngredients($ingredient);
+    $indicesRecettesCourants = Cocktail\Recette::getRecettesPossedantIngredients([$ingredient]);
     $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
   }
   require_once 'resources/Donnees.inc.php';
