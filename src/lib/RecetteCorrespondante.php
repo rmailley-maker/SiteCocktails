@@ -25,7 +25,6 @@ class RecetteCorrespondante extends Recette
       }
     }
     $this->scoreCorrespondance = (count($intersectionDesire) + $intersectionProscrite) / $recherche->getNombreIngredients();
-    // TODO: bien comprendre les scores à 0% (relire Donnees.inc.php)
   }
 
   // TODO: manque de surcharge de méthodes pour avoir correspondance de nom
