@@ -5,7 +5,7 @@ namespace LoggerUtilisateur;
 include_once __DIR__.'/../lib/Cocktail.php';
 include_once __DIR__.'/../resources/Utilisateur.inc.php';
 
-//TODO : modifier la structure de Utilisateur.inc.php pour stocker plusieurs utilisateur
+// TODO : modifier la structure de Utilisateur.inc.php pour stocker plusieurs utilisateur
 
 class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
 {
@@ -27,22 +27,21 @@ function inscrire($nomUtilisateur, $motDePasse)
     throw new ExceptionUtilisateur("Le nom d'utilisateur est dans un format invalide");
   }
 
-  global $utilisateur;
+  global $tousLesUtilisateurs;
 
-  if ($utilisateur['login'] == $nomUtilisateur) {
+  if (isset($tousLesUtilisateurs[$nomUtilisateur])) {
     throw new ExceptionUtilisateur('Un compte avec ce login existe déjà');
   }
-  $nouvel_utilisateur = [
-    'login' => $nomUtilisateur,
+  $tousLesUtilisateurs[$nomUtilisateur] = [
     'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
     'nom' => '',
     'prenom' => '',
-    'date_de_naissance' => '',
+    'date_naissance' => '',
   ];
 
   $ecriture_reussi = file_put_contents(__DIR__.'/../resources/Utilisateur.inc.php',
-    '<?php $utilisateur='.
-    var_export($nouvel_utilisateur, true).
+    '<?php $tousLesUtilisateurs='.
+    var_export($tousLesUtilisateurs, true).
     ';?>');
 
   if (!$ecriture_reussi) {
@@ -58,14 +57,15 @@ function connecter($nomUtilisateur, $motDePasse)
     throw new ExceptionUtilisateur("le nom d'utilisateur est obligatoire");
   }
 
-  if ($utilisateur['login'] != $nomUtilisateur) {
+  global $tousLesUtilisateurs;
+
+  if (!isset($tousLesUtilisateurs[$nomUtilisateur])) {
     throw new ExceptionUtilisateur("Aucun compte avec ce login n'existe");
   }
-  if (!password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+  if (!password_verify($motDePasse, $tousLesUtilisateurs[$nomUtilisateur]['mot_de_passe'])) {
     throw new ExceptionUtilisateur('Mot de passe incorrect');
   }
 
-  session_start();
   $_SESSION['login'] = $nomUtilisateur;
   $_SESSION['mot_de_passe'] = $motDePasse;
 }
