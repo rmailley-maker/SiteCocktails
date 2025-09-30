@@ -1,6 +1,6 @@
 <?php
 
-require_once '../src/LoggerUtilisateur.php';
+require_once '../src/lib/LoggerUtilisateur.php';
 
 use PHPUnit\Framework\TestCase;
 
