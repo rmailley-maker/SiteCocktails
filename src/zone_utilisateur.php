@@ -10,6 +10,9 @@ try {
     $reponseRenvoyee = 'Inscription réussi !';
   } elseif (isset($_POST['connecter'])) {
     LoggerUtilisateur\connecter($_POST['login'], $_POST['mot_de_passe']);
+  } elseif (isset($_GET['deconnecter'])) {
+    LoggerUtilisateur\deconnecter();
+    header('Location: index.php');
   }
 } catch (Exception $e) {
   $reponseRenvoyee = 'Erreur : '.$e->getMessage();
@@ -19,8 +22,8 @@ try {
 
 if (isset($_SESSION['login'])) {
   echo '<p>'.$_SESSION['login'].'</p>
-  <button type="submit">Profil</button>
-  <button type="submit">Se déconnecter</button>';
+  <a href="">Profil</a>
+  <a href="?deconnecter=1">Se déconnecter</a>';
 } else {
   include __DIR__.'/formulaire_utilisateur.html';
   echo $reponseRenvoyee;

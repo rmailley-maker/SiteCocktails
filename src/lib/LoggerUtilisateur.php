@@ -52,8 +52,9 @@ function connecter($nomUtilisateur, $motDePasse)
 {
   global $utilisateur;
 
-  if(strlen($nomUtilisateur) == 0)
-      throw new ExceptionUtilisateur("le nom d'utilisateur est obligatoire");
+  if (0 == strlen($nomUtilisateur)) {
+    throw new ExceptionUtilisateur("le nom d'utilisateur est obligatoire");
+  }
 
   if ($utilisateur['login'] != $nomUtilisateur) {
     throw new ExceptionUtilisateur("Aucun compte avec ce login n'existe");
@@ -65,6 +66,12 @@ function connecter($nomUtilisateur, $motDePasse)
   session_start();
   $_SESSION['login'] = $nomUtilisateur;
   $_SESSION['mot_de_passe'] = $motDePasse;
+}
+
+function deconnecter()
+{
+  unset($_SESSION['login']);
+  unset($_SESSION['mot_de_passe']);
 }
 
 function est_nom_utilisateur_valide($nom_utilisateur): bool
