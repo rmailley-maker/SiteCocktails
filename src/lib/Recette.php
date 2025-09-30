@@ -19,18 +19,24 @@ class ExceptionRecetteInexistante extends Exception\ExceptionCocktail
 
 class Recette
 {
-  public $indRecette;
+  private $indice;
 
   /**
-   * @throws ExceptionRecetteInexistante si l'indice de la recette n'existe pas dans le tableau `$Recettes`
+   * @throws ExceptionRecetteInexistante si l'indice de la recette n'existe
+   *                                     pas dans le tableau `$Recettes`
    */
-  public function __construct($indRecette)
+  public function __construct($indice)
   {
     global $Recettes;
-    if ($indRecette < 0 || $indRecette > count($Recettes)) {
+    if ($indice < 0 || $indice > count($Recettes)) {
       throw new ExceptionRecetteInexistante('Cette recette n\'existe pas');
     }
-    $this->indRecette = $indRecette;
+    $this->indice = $indice;
+  }
+
+  public function getIndice(): integer
+  {
+    return $this->indice;
   }
 
   /***
@@ -44,10 +50,10 @@ class Recette
     global $Recettes;
     $res = [];
     // On parcourt toutes les recettes.
-    foreach ($Recettes as $indRecette => $recette) {
-      $recetteCourante = new Recette($indRecette);
+    foreach ($Recettes as $indice => $recette) {
+      $recetteCourante = new Recette($indice);
       // On récupères les ingrédients à l'indice 'index' de chaque recette.
-      $lesIngredients = $recetteCourante->getIndexRecette();
+      $lesIngredients = $recetteCourante->getIndex();
       foreach ($lesIngredients as $ingredientCourant) {
         $ingredientObjet = new Ingredient($ingredientCourant);
         // Pour chaque ingrédient de chaque recette, on trouve ces super-catégories.
@@ -56,7 +62,7 @@ class Recette
         // le tableau 'res'.
         foreach ($categoriesSouhaites as $categorieCouranteSouhaitee) {
           if (in_array($categorieCouranteSouhaitee, $lesSuperCategories)) {
-            $res[$indRecette] = $indRecette;
+            $res[$indice] = $indice;
           }
         }
       }
@@ -65,12 +71,24 @@ class Recette
     return $res;
   }
 
+  // TODO: renommer cela pour éviter de confondre avec getIndice
   /***
    * @return array|mixed de `string` des ingredients de chaque recette
    */
-  public function getIndexRecette()
+  public function getIndex()
   {
     return $this->getInformations('index');
+  }
+
+  public function getIngredients()
+  {
+    // TODO: noms de variables nazes, à changer
+    $ingredients = [];
+    foreach ($this->getIndex() as $ingredientsDIndex) {
+      $ingredients[] = new Ingredient($ingredientsDIndex);
+    }
+
+    return $ingredients;
   }
 
   /***
@@ -104,43 +122,36 @@ class Recette
   {
     global $Recettes;
 
-    return $Recettes[$this->indRecette]['titre'];
+    return $Recettes[$this->indice]['titre'];
   }
 
-  /***
-   * Fonction qui permet l'affichage d'une recette
-   * @param boolean $detaille qui permet de préciser si on veut soit un affichage synthétique soit
-   * un affichage détaillé du cocktail. Si on est dans un affichage synthétique, il faut que le titre soit un lien
-   * vers l'affichag détaillé. Si on est dans un affichage détaillé, il faut la liste des ingrédients détaillée,
-   * la préparation du cocktail et le titre du cocktail n'est plus un lien.
-   * @param int|null $scoreCorrespondance int score|null de pertinence de la recette lors de
-   * son affichage dans le cadre d'une recherche.
-   */
-  public function getAffichage(bool $detaille, ?int $scoreCorrespondance = null)
+  protected function afficherDivOuvrante()
+  { ?>
+    <div class="recette">
+<?php }
+
+  protected function afficherTitre(bool $detaille)
   {
-    $titreRecette = $this->getTitre();
+    if ($detaille) { ?>
+      <h2><?php echo $this->getTitre(); ?></h2>
+      <?php } else { ?>
+      <a href="?page=navigation&recette=<?php echo $this->indice; ?>">
+      <?php echo $this->getTitre(); ?>
+      </a>
+<?php }
+      }
+
+  protected function afficherDeLImageALaDivFermante(bool $detaille)
+  {
     // Si on veut l'affichage détaillé, les ingrédients détaillés se récupère à l'indice "ingredients".
     if ($detaille) {
       $ingredients = $this->getInformations('ingredients');
     } else {
-      $ingredients = $this->getIndexRecette();
+      $ingredients = $this->getIndex();
     }
     ?>
-    <div class="recette">
-      <?php if ($detaille) { ?>
-      <h2><?php echo $titreRecette; ?></h2>
-      <?php } else { ?>
-      <a href="?page=navigation&recette=<?php echo $this->indRecette; ?><?php if (null != $scoreCorrespondance) { ?>
-      &score=<?php echo $scoreCorrespondance;
-      } ?>">
-        <?php echo $titreRecette;
-        if (null !== $scoreCorrespondance) {
-          printf(' - Correspondance: %3.0f%%', $scoreCorrespondance * 100.);
-        } ?>
-      </a>
-      <?php } ?>
       <img src="<?php echo $this->getNomImage(); ?>"
-           alt="<?php echo $titreRecette; ?>"/>
+           alt="<?php echo $this->getTitre(); ?>"/>
       <ul>
       <?php foreach ($ingredients as $ingredient) { ?>
         <li><?php echo $ingredient; ?></li>
@@ -152,7 +163,26 @@ class Recette
       </p>
       <?php } ?>
     </div>
-    <?php
+<?php }
+
+  /***
+   * Fonction qui permet l'affichage d'une recette
+   *
+   * @param boolean $detaille qui permet de préciser si on veut soit un
+   *                          affichage synthétique soit un affichage
+   *                          détaillé du cocktail. Si on est dans un
+   *                          affichage synthétique, il faut que le
+   *                          titre soit un lien vers l'affichag détaillé.
+   *                          Si on est dans un affichage détaillé, il faut
+   *                          la liste des ingrédients détaillée, la
+   *                          préparation du cocktail et le titre du cocktail
+   *                          n'est plus un lien.
+   */
+  public function afficher(bool $detaille)
+  {
+    $this->afficherDivOuvrante($detaille);
+    $this->afficherTitre($detaille);
+    $this->afficherDeLImageALaDivFermante($detaille);
   }
 
   /***
