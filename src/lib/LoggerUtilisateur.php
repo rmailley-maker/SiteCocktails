@@ -5,6 +5,8 @@ namespace LoggerUtilisateur;
 include_once __DIR__.'/../lib/Cocktail.php';
 include_once __DIR__.'/../resources/Utilisateur.inc.php';
 
+//TODO : modifier la structure de Utilisateur.inc.php pour stocker plusieurs utilisateur
+
 class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
 {
   public function __construct(
