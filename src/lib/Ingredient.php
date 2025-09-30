@@ -2,7 +2,7 @@
 
 namespace Cocktail;
 
-include 'resources/Donnees.inc.php';
+include __DIR__.'/../resources/Donnees.inc.php';
 
 class Ingredient
 {
@@ -14,7 +14,7 @@ class Ingredient
   }
 
   /***
-   * @return array avec toutes les super-catégories d'un ingrédient jusqu'à remonter à la super-catégorie 'Aliment'.
+   * @return array avec toutes les `string` super-catégories d'un ingrédient jusqu'à remonter à la super-catégorie 'Aliment'.
    */
   public function getToutesSuperCategorie()
   {
