@@ -1,4 +1,5 @@
 <?php
+global $Recettes;
 require_once __DIR__.'/lib/Cocktail.php';
 
 use Cocktail\Recherche\ExceptionRechercheCitationNonTerminee;
@@ -39,7 +40,7 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
   // TODO: que faire en cas de collision ?
   //       (ingrédient désiré et proscrit à la fois)
   foreach ($ingredientsDesires as $ingredient) {
-    $indicesRecettesCourants = Cocktail\Recette::getRecettesPossedantIngredient($ingredient);
+    $indicesRecettesCourants = Cocktail\Recette::getRecettesPossedantIngredients($ingredient);
     $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
   }
   require_once 'resources/Donnees.inc.php';
@@ -60,7 +61,7 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
   // TODO: trier par ordre de correspondance
   foreach ($indicesRecettes as $indiceRecette) {
     $recette = new Cocktail\Recette($indiceRecette);
-    $ingredientsRecette = $recette->getInformations('index');
+    $ingredientsRecette = $recette->getIndexRecette();
     $intersectionDesire = array_intersect($ingredientsDesires, $ingredientsRecette);
     $intersectionProscrite = 0;
     foreach ($ingredientsProscrits as $ingredient) {
