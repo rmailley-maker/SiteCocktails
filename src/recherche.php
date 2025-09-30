@@ -34,9 +34,14 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
   </section>
   <section>
   <h2>R&eacute;sultats de recherche</h2>
+<?php $nombreIngredients = (count($ingredientsDesires) + count($ingredientsProscrits));
+  if (0 === $nombreIngredients) { ?>
+    <p>
+      Probl&egrave;me dans votre requ&eacute;te : recherche impossible.
+    </p>
+<?php } else { ?>
     <div id="grille-recettes">
-<?php
-  $indicesRecettes = [];
+<?php $indicesRecettes = [];
   // TODO: que faire en cas de collision ?
   //       (ingrédient désiré et proscrit à la fois)
   foreach ($ingredientsDesires as $ingredient) {
@@ -57,8 +62,9 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
       }
     }
   }
+  // TODO: réécrire tout ça une fois l'API d'Ingredients/Recette stabilisée
   $indicesRecettes = array_merge($indicesRecettes, array_keys($recettesProscrites));
-  // TODO: trier par ordre de correspondance
+  $recettesTriees = [];
   foreach ($indicesRecettes as $indiceRecette) {
     $recette = new Cocktail\Recette($indiceRecette);
     $ingredientsRecette = $recette->getIndexRecette();
@@ -69,14 +75,20 @@ use function Cocktail\Recherche\lireCriteresDeRecherche;
         ++$intersectionProscrite;
       }
     }
-    // TODO: vérifier risque de division par 0 ?
-    $score = (count($intersectionDesire) + $intersectionProscrite) / (count($ingredientsDesires) + count($ingredientsProscrits));
+    $score = (count($intersectionDesire) + $intersectionProscrite) / $nombreIngredients;
     // TODO: bien comprendre les scores à 0% (relire Donnees.inc.php)
     if (0 == $score) {
       continue;
     }
+    $recettesTriees[$indiceRecette] = $score;
+    // TODO: utiliser usort sur objet Recette au lieu de reconstruire.
+    arsort($recettesTriees);
+  }
+  foreach ($recettesTriees as $indiceRecette => $score) {
+    $recette = new Cocktail\Recette($indiceRecette);
     $recette->getAffichage(false, $score);
-  } ?>
+  }
+} ?>
     </div>
 <?php
 } catch (ExceptionRechercheCitationNonTerminee $_) { ?>
