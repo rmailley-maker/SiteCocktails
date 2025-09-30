@@ -14,7 +14,7 @@ if (isset($_GET['recette'])) {
     if (isset($_GET['score'])) {
       $score = $_GET['score'];
     }
-    $recette->getAffichage(true, $score);
+    $recette->afficher(true, $score);
   } catch (Cocktail\ExceptionRecetteInexistante $e) {
     echo '<h2>Erreur 404: '.$e->getMessage().'</h2>';
   }
@@ -79,7 +79,7 @@ foreach ($indicesRecettesAAfficher as $indiceRecette) {
   } catch (Cocktail\ExceptionRecetteInexistante $e) {
     echo 'Erreur 404: '.$e->getMessage();
   }
-  $recetteCourante->getAffichage(false);
+  $recetteCourante->afficher(false);
 }
 ?>
   </div>
