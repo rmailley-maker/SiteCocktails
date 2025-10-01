@@ -18,18 +18,18 @@ main {
     border: black solid 2px;
     margin: 10px;
 }
-nav ul {
+header > nav ul {
     list-style-type: none;
     display: flex;
     align-items: center;
     gap: 10px;
 }
-nav ul li a, button, input[type="submit"] {
+header > nav ul li a, button, input[type="submit"] {
     margin: 10px;
     padding: 10px;
     background-color: white;
 }
-nav, nav ul li a, button, input[type="submit"] {
+header > nav, header > nav ul li a, button, input[type="submit"] {
     border: black solid 2px;
 }
 
@@ -41,12 +41,12 @@ main {
     margin: 2%;
 }
 
-a, a:visited {
+header a, header a:visited, article a, article a:visited {
     text-decoration: none;
     color: black;
 }
 
-a:hover, button:hover, input[type="submit"]:hover {
+header a:hover, header button:hover, header input[type="submit"]:hover {
     background-color: grey;
     color: white;
 }
@@ -61,7 +61,7 @@ li>p {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1rem;
 }
-.container-principal {
+main {
     display: flex;
     gap: 1.5rem;
     padding: 1rem;
@@ -91,7 +91,7 @@ li>p {
     color: grey;
 }
 
-.parcours-categorie {
+main > nav {
     flex: 0 0 200px;
     height: fit-content;
     padding: 1rem;
@@ -99,17 +99,17 @@ li>p {
     border: 1px solid black;
 }
 
-.parcours-categorie a {
+main > nav a {
     color: steelblue;
     text-decoration: underline;
 }
 
-.parcours-categorie ul {
+main > nav ul {
     list-style-type: "- ";
     color: steelblue;
 }
 
-.parcours-categorie a:hover {
+main > nav a:hover {
     font-weight: bold;
     background-color: white;
 }

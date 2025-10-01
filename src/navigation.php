@@ -33,9 +33,8 @@ $filAriane[] = $categorieCourante;
 $sousCategories = $ing->getSousCategorie();
 
 ?>
-<div class="container-principal">
-  <div class="parcours-categorie">
-    <h3>Aliment courant</h3>
+<nav>
+  <h3>Aliment courant</h3>
 <?php
 // construction de l'affichage du fil Ariane. On renverse la liste pour avoir en premier la première catégorie
 // sélectionnée
@@ -68,8 +67,9 @@ if (!empty($sousCategories)) {
   }
 }
 ?>
-    </ul>
-  </div>
+  </ul>
+</nav>
+<article>
   <div id="grille-recettes">
 <?php
 $indicesRecettesAAfficher = Recette::getRecettesPossedantIngredients((array) $categorieCourante);
@@ -83,5 +83,5 @@ foreach ($indicesRecettesAAfficher as $indiceRecette) {
 }
 ?>
   </div>
-</div>
+</article>
 <?php
