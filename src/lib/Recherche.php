@@ -57,33 +57,32 @@ class Recherche
       if ('' === $this->recherche) {
         break;
       }
-      switch ($this->recherche[0]) {
-        case '"':
-          $this->ingredientsDesires[] = $this->extraireIngredientAvecCitation();
-          break;
-        case '-':
-        case '+':
-          $tableauIngredients = &$this->ingredientsProscrits;
-          if ('+' === $this->recherche[0]) {
-            $tableauIngredients = &$this->ingredientsDesires;
-          }
-          $this->chercheProchainCaractere($this->recherche);
-          if ($this->initialeEstCitation($this->recherche)) {
-            $tableauIngredients[] = $this->extraireIngredientAvecCitation();
-          } else {
-            $tableauIngredients[] = $this->extraireIngredientSansCitation();
-          }
-          break;
-        default:
-          $this->ingredientsDesires[] = $this->extraireIngredientSansCitation();
-          break;
+      try {
+        switch ($this->recherche[0]) {
+          case '"':
+            $this->ingredientsDesires[] = $this->extraireIngredientAvecCitation();
+            break;
+          case '-':
+          case '+':
+            $tableauIngredients = &$this->ingredientsProscrits;
+            if ('+' === $this->recherche[0]) {
+              $tableauIngredients = &$this->ingredientsDesires;
+            }
+            $this->chercheProchainCaractere($this->recherche);
+            if ($this->initialeEstCitation($this->recherche)) {
+              $tableauIngredients[] = $this->extraireIngredientAvecCitation();
+            } else {
+              $tableauIngredients[] = $this->extraireIngredientSansCitation();
+            }
+            break;
+          default:
+            $this->ingredientsDesires[] = $this->extraireIngredientSansCitation();
+            break;
+        }
+      } catch (ExceptionIngredientNonReconnu $e) {
+        $this->chainesNonReconnues[] = $e->getNom();
       }
     }
-
-    // On réindexe les ingrédients pour faciliter l'écriture des tests
-    // unitaires échouants si l'ordre d'insertion initial est altéré.
-    $this->ingredientsDesires = array_values($this->ingredientsDesires);
-    $this->ingredientsProscrits = array_values($this->ingredientsProscrits);
   }
 
   public function getIngredientsDesires()
@@ -172,13 +171,12 @@ class Recherche
   // la lecture d'un blanc terminant le nom de l'ingrédient.
   //
   // Attention: cette fonction effectue une mutation de [$chaine].
+  // Attention: cette fonction lance une exception
+  //            ExceptionIngredientNonReconnu en cas d'extraction de nom
+  //            d'ingrédient non reconnus.
   private function extraireIngredientSansCitation()
   {
-    try {
-      return new Ingredient($this->extraireChaineJusqua('initialeEstUnBlanc'));
-    } catch (ExceptionIngredientNonReconnu $e) {
-      $this->chainesNonReconnues[] = $e->getNom();
-    }
+    return new Ingredient($this->extraireChaineJusqua('initialeEstUnBlanc'));
   }
 
   // Consomme [$chaine] pour en extraire un nom d'ingrédient cité.
@@ -191,25 +189,23 @@ class Recherche
   // est levée.
   //
   // Attention: cette fonction effectue une mutation de [$chaine].
-  // Attention: cette fonction lance des exceptions.
+  // Attention: cette fonction lance une exception
+  //            ExceptionIngredientNonReconnu en cas d'extraction de nom
+  //            d'ingrédient non reconnus.
   private function extraireIngredientAvecCitation()
   {
     if ($this->initialeEstCitation()) {
       $this->chercheProchainCaractere();
     }
 
-    try {
-      return new Ingredient(
-        $this->extraireChaineJusqua(
-          'initialeEstCitation',
-          function () {
-            if (!$this->initialeEstCitation()) {
-              throw new ExceptionRechercheCitationNonTerminee('Citation fermante manquante dans la chaîne: '.$postChaine);
-            }
-            $this->chercheProchainCaractere();
-          }));
-    } catch (ExceptionIngredientNonReconnu $e) {
-      $this->chainesNonReconnues[] = $e->getNom();
-    }
+    return new Ingredient(
+      $this->extraireChaineJusqua(
+        'initialeEstCitation',
+        function () {
+          if (!$this->initialeEstCitation()) {
+            throw new ExceptionRechercheCitationNonTerminee('Citation fermante manquante dans la chaîne: '.$postChaine);
+          }
+          $this->chercheProchainCaractere();
+        }));
   }
 }
