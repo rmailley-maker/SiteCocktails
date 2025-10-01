@@ -13,11 +13,13 @@ if (isset($_GET['recette'])) {
     // On vérifie si on a également le score de correspondance fourni. Si oui, on l'affiche.
     if (isset($_GET['score'])) {
       $score = $_GET['score'];
-    }
-    $recette->afficher(true, $score);
-  } catch (Cocktail\ExceptionRecetteInexistante $e) {
-    echo '<h2>Erreur 404: '.$e->getMessage().'</h2>';
-  }
+    } ?>
+    <article>
+<?php $recette->afficher(true, $score); ?>
+    </article>
+<?php } catch (Cocktail\ExceptionRecetteInexistante $e) {
+  echo '<h2>Erreur 404: '.$e->getMessage().'</h2>';
+}
   exit(0);
 }
 if (isset($_GET['categorieCourante'])) {

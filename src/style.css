@@ -2,43 +2,41 @@
     font-family: Arial;
     font-size: 15px;
 }
+
 h1 {
     font-size: 45px;
 }
+
 h1, h1 > p {
     display: flex;
     align-items: center;
     justify-content: center;
 }
+
 footer {
     border: black dashed 2px;
     padding: 10px;
 }
-main {
-    border: black solid 2px;
-    margin: 10px;
-}
+
 header > nav ul {
     list-style-type: none;
     display: flex;
     align-items: center;
     gap: 10px;
 }
+
 header > nav ul li a, button, input[type="submit"] {
     margin: 10px;
     padding: 10px;
     background-color: white;
 }
+
 header > nav, header > nav ul li a, button, input[type="submit"] {
     border: black solid 2px;
 }
 
 li>* {
     display: inline-block;
-}
-
-main {
-    margin: 2%;
 }
 
 header a, header a:visited, article a, article a:visited {
@@ -61,12 +59,7 @@ li>p {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1rem;
 }
-main {
-    display: flex;
-    gap: 1.5rem;
-    padding: 1rem;
-    align-items: flex-start;
-}
+
 .recette {
     display: flex;
     flex-direction: column;
@@ -89,6 +82,28 @@ main {
 .recette a:hover {
     background-color: white;
     color: grey;
+}
+
+.recette > * {
+    margin-bottom: 1rem;
+}
+
+.recette > img {
+    max-width: 8rem;
+}
+
+.recette ul {
+    list-style-type: "> ";
+}
+
+main {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    margin: 2%;
+    border: black solid 2px;
 }
 
 main > nav {
@@ -114,16 +129,10 @@ main > nav a:hover {
     background-color: white;
 }
 
-.recette > * {
-    margin-bottom: 1rem;
-}
-
-.recette > img {
-    max-width: 8rem;
-}
-
-.recette ul {
-    list-style-type: "> ";
+article {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 form + p {
