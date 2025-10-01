@@ -39,7 +39,10 @@ class RecetteCorrespondante extends Recette
 
   protected function afficherTitre(bool $detaille)
   {
-    parent::afficherTitre($detaille);
-    printf(' - Correspondance: %3.0f%%', $this->scoreCorrespondance * 100.);
+    parent::afficherTitre($detaille); ?>
+    <p>
+      Correspondance&nbsp;:
+<?php printf('%3.0f%%', $this->scoreCorrespondance * 100.); ?>
+    </p>
+<?php }
   }
-}

@@ -128,6 +128,7 @@ class Recette
   protected function afficherDivOuvrante()
   { ?>
     <div class="recette">
+        <div class="recette-titre">
 <?php }
 
   protected function afficherTitre(bool $detaille)
@@ -150,6 +151,7 @@ class Recette
       $ingredients = $this->getIndex();
     }
     ?>
+      </div>
       <img src="<?php echo $this->getNomImage(); ?>"
            alt="<?php echo $this->getTitre(); ?>"/>
       <ul>

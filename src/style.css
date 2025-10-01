@@ -75,6 +75,12 @@ li>p {
     padding: 1rem;
 }
 
+.recette-titre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .recette a {
     font-weight: bold;
     text-decoration: underline;
