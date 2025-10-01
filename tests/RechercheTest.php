@@ -2,12 +2,23 @@
 
 require_once __DIR__.'/../src/lib/Cocktail.php';
 
-use Cocktail\Recherche\ExceptionRechercheCitationNonTerminee;
+use Cocktail\ExceptionRechercheCitationNonTerminee;
 use PHPUnit\Framework\TestCase;
 
-use function Cocktail\Recherche\lireCriteresDeRecherche as R;
+// Retourne les ingrédients désirés, proscrits et non reconnus sous forme
+// de tableaux de chaînes de caractères pour les tests unitaires.
+function R($chaine)
+{
+  $r = new Cocktail\Recherche($chaine);
 
-final class LireCriteresDeRechercheTest extends TestCase
+  return [
+    array_map(fn ($x) => $x->getNom(), $r->getIngredientsDesires()),
+    array_map(fn ($y) => $y->getNom(), $r->getIngredientsProscrits()),
+    $r->getChainesNonReconnues(),
+  ];
+}
+
+final class CriteresDeRechercheTest extends TestCase
 {
   public function testCritereVide()
   {
