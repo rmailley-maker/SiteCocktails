@@ -54,7 +54,7 @@ function connecter($nomUtilisateur, $motDePasse)
   global $utilisateur;
 
   if (0 == strlen($nomUtilisateur)) {
-    throw new ExceptionUtilisateur("le nom d'utilisateur est obligatoire");
+    throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
   }
 
   global $tousLesUtilisateurs;

@@ -46,6 +46,7 @@ if (isset($_GET['page'])) {
 <?php }
   } else { ?>
       <h1>Bienvenue sur le site de cocktails</h1>
+      <p>Cliquez sur "Navigation" pour découvrir les différentes recettes !</p>
 <?php } ?>
     </main>
     <footer>&copy;Cocktails by Rudy, Thomas et Ken</footer>

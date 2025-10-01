@@ -26,7 +26,7 @@ if (isset($_SESSION['login'])) {
   <a href="?deconnecter=1">Se déconnecter</a>';
 } else {
   include __DIR__.'/formulaire_utilisateur.html';
-  echo $reponseRenvoyee;
+  echo '<p>'.$reponseRenvoyee.'</p>';
 }
 
 ?>

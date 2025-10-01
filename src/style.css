@@ -2,17 +2,34 @@
     font-family: Arial;
     font-size: 15px;
 }
-nav ul, nav ul  {
+h1 {
+    font-size: 45px;
+}
+h1, h1 > p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+footer {
+    border: black dashed 2px;
+    padding: 10px;
+}
+main {
+    border: black solid 2px;
+    margin: 10px;
+}
+nav ul {
     list-style-type: none;
     display: flex;
     align-items: center;
     gap: 10px;
 }
-nav ul li a {
+nav ul li a, button, input[type="submit"] {
     margin: 10px;
     padding: 10px;
+    background-color: white;
 }
-nav, nav ul li a {
+nav, nav ul li a, button, input[type="submit"] {
     border: black solid 2px;
 }
 
@@ -29,7 +46,7 @@ a, a:visited {
     color: black;
 }
 
-a:hover {
+a:hover, button:hover, input[type="submit"]:hover {
     background-color: grey;
     color: white;
 }
@@ -60,12 +77,12 @@ li>p {
 
 .recette a {
     font-weight: bold;
+    text-decoration: underline;
 }
 
 .recette a:hover {
-    text-decoration: underline;
     background-color: white;
-    color: black;
+    color: grey;
 }
 
 .parcours-categorie {
@@ -78,10 +95,11 @@ li>p {
 
 .parcours-categorie a {
     color: steelblue;
+    text-decoration: underline;
 }
 
 .parcours-categorie ul {
-    list-style-type: "-";
+    list-style-type: "- ";
     color: steelblue;
 }
 
@@ -96,4 +114,12 @@ li>p {
 
 .recette > img {
     max-width: 8rem;
+}
+
+.recette ul {
+    list-style-type: "> ";
+}
+
+form + p {
+    color: red;
 }
