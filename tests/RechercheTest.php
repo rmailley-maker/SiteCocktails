@@ -1,6 +1,6 @@
 <?php
 
-require_once 'src/lib/Cocktail.php';
+require_once __DIR__.'/../src/lib/Cocktail.php';
 
 use Cocktail\Recherche\ExceptionRechercheCitationNonTerminee;
 use PHPUnit\Framework\TestCase;
