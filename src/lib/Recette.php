@@ -34,7 +34,7 @@ class Recette
     $this->indice = $indice;
   }
 
-  public function getIndice(): integer
+  public function getIndice(): int
   {
     return $this->indice;
   }
