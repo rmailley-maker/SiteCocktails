@@ -26,6 +26,8 @@ if (isset($_SESSION['login'])) {
   echo "<a href='?page=inscription'>M'inscrire</a>";
 }
 
+echo '<p>'.$reponseRenvoyee.'</p>';
+
 ?>
 
 
