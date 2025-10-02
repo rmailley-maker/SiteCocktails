@@ -5,7 +5,13 @@ $reponseRenvoyee = '';
 
 if (isset($_POST['inscrire'])) {
   try {
-    LoggerUtilisateur\inscrire($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
+    LoggerUtilisateur\inscrire(
+      $_POST['inscription_login'],
+      $_POST['inscription_mot_de_passe'],
+      $_POST['inscription_nom'],
+      $_POST['inscription_prenom'],
+      $_POST['inscription_date_naissance']
+    );
     $reponseRenvoyee = 'Inscription réussi !';
   } catch (Exception $e) {
     $reponseRenvoyee = 'Erreur : '.$e->getMessage();

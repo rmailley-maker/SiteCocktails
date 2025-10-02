@@ -18,13 +18,20 @@ class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
   }
 }
 
-function inscrire($nomUtilisateur, $motDePasse)
+function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
 {
   if (0 == strlen($nomUtilisateur)) {
     throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
   }
   if (!est_nom_utilisateur_valide($nomUtilisateur)) {
     throw new ExceptionUtilisateur("Le nom d'utilisateur est dans un format invalide");
+  }
+
+  if (!est_nom_ou_prenom_valide($nom)) {
+    throw new ExceptionUtilisateur('Le nom de famille est dans un format invalide');
+  }
+  if (!est_nom_ou_prenom_valide($prenom)) {
+    throw new ExceptionUtilisateur('Le prénom est dans un format invalide');
   }
 
   global $tousLesUtilisateurs;
@@ -34,9 +41,9 @@ function inscrire($nomUtilisateur, $motDePasse)
   }
   $tousLesUtilisateurs[$nomUtilisateur] = [
     'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
-    'nom' => '',
-    'prenom' => '',
-    'date_naissance' => '',
+    'nom' => $nom,
+    'prenom' => $prenom,
+    'date_naissance' => $date_naissance,
   ];
 
   $ecriture_reussi = file_put_contents(__DIR__.'/../resources/Utilisateur.inc.php',
