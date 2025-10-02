@@ -37,7 +37,7 @@ if (isset($_GET['recherche'])) {
       </nav>
     </header>
     <main>
-<?php $pagesPossibles = ['navigation', 'recettesPreferees', 'recherche'];
+<?php $pagesPossibles = ['navigation', 'recettesPreferees', 'recherche', 'inscription'];
 if (isset($_GET['page'])) {
   if (in_array($_GET['page'], $pagesPossibles)) {
     include $_GET['page'].'.php';
