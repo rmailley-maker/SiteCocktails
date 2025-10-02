@@ -115,14 +115,18 @@ class Recherche
   // Retourne [true] si l'initiale de [$chaine] est un blanc, [false] sinon.
   private function initialeEstUnBlanc()
   {
-    return $this->initialeEst(fn ($c) => ' ' === $c);
+    return $this->initialeEst(function ($c) {
+      return ' ' === $c;
+    });
   }
 
   // Retourne [true] si l'initiale de [$chaine] est un caractère de début ou
   // de fin de citation d'un critère de recherche, [false] sinon.
   private function initialeEstCitation()
   {
-    return $this->initialeEst(fn ($c) => '"' === $c);
+    return $this->initialeEst(function ($c) {
+      return '"' === $c;
+    });
   }
 
   // Consomme l'initiale de [$chaine] ou ne fait rien si la chaîne est vide.
