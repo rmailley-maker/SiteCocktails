@@ -93,7 +93,7 @@ function est_nom_ou_prenom_valide($nom_ou_prenom): bool
 {
   return 0 !=
       preg_match(
-        "/^([a-zA-ZÀ-ú]| |([a-zA-ZÀ-ú]'[a-zA-ZÀ-ú])|([a-zA-ZÀ-ú]-[a-zA-ZÀ-ú]))+$/",
+        "/^([a-zA-ZÀ-ú]| |([a-zA-ZÀ-ú]'[a-zA-ZÀ-ú])|([a-zA-ZÀ-ú]-[a-zA-ZÀ-ú]))*$/",
         $nom_ou_prenom
       );
 }

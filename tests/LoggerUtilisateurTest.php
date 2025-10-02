@@ -45,6 +45,10 @@ final class LoggerUtilisateurTest extends TestCase
     $this->assertTrue(login_valide('ThomAs2005'));
   }
 
+  public function testNomPrenomVide() {
+      $this->assertTrue(nom_prenom_valide(''));
+  }
+
   public function testNomPrenomTiretsNonEncadreesParDesLettres()
   {
     $this->assertFalse(nom_prenom_valide('-'));
