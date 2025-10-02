@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__.'/lib/LoggerUtilisateur.php';
+require_once __DIR__.'/lib/LoggerUtilisateur.php';
 
 $reponseRenvoyee = '';
 

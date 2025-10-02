@@ -22,7 +22,7 @@ if (isset($_SESSION['login'])) {
   <a href="">Profil</a>
   <a href="?deconnecter=1">Se déconnecter</a>';
 } else {
-  include __DIR__.'/formulaire_login.html';
+  require_once __DIR__.'/formulaire_login.html';
   echo "<a href='?page=inscription'>M'inscrire</a>";
 }
 

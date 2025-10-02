@@ -1,9 +1,13 @@
 <?php
 
+// TODO: fusionner dans l'espace de nom Cocktail\LoggerUtilisateur ?
+// TODO: supprimer les globals, créer une méthode dans lib/Ressource.php ?
+
 namespace LoggerUtilisateur;
 
-include_once __DIR__.'/../lib/Cocktail.php';
-include_once __DIR__.'/../resources/Utilisateur.inc.php';
+require_once __DIR__.'/Exception.php';
+// TODO: supprimer ce fichier "privé".
+require_once __DIR__.'/../resources/Utilisateur.inc.php';
 
 // TODO : modifier la structure de Utilisateur.inc.php pour stocker plusieurs utilisateur
 

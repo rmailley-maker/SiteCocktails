@@ -2,7 +2,7 @@
 
 namespace Cocktail;
 
-include __DIR__.'/../resources/Donnees.inc.php';
+require_once __DIR__.'/Ressource.php';
 
 class ExceptionIngredientNonReconnu extends Exception\ExceptionCocktail
 {
@@ -32,8 +32,7 @@ class Ingredient
 
   public function __construct($nom)
   {
-    global $Hierarchie;
-    if (!isset($Hierarchie[$nom])) {
+    if (!isset(Ressource::getHierarchie()[$nom])) {
       throw new ExceptionIngredientNonReconnu($nom);
     }
     $this->nom = $nom;
@@ -55,14 +54,13 @@ class Ingredient
    */
   public function getToutesSuperCategorie()
   {
-    global $Hierarchie;
     // tableau retourné avec toutes les super-catégories et l'ingrédient
     // lui-même.
     $res[$this->nom] = $this->nom;
     // super-catégories directes de l'ingrédient concerné.
     // 'Aliment' n'a pas de super-catégorie.
-    if (isset($Hierarchie[$this->nom]['super-categorie'])) {
-      $lesSuperCategorieCourantes = $Hierarchie[$this->nom]['super-categorie'];
+    if (isset(Ressource::getHierarchie()[$this->nom]['super-categorie'])) {
+      $lesSuperCategorieCourantes = Ressource::getHierarchie()[$this->nom]['super-categorie'];
     }
     // on va remonter la "branche" des super-catégories jusqu'à la
     // super-catégorie "Aliment".
@@ -72,8 +70,8 @@ class Ingredient
       $superCategoriesSuperieures = [];
       foreach ($lesSuperCategorieCourantes as $categorie) {
         $res[$categorie] = $categorie;
-        if (isset($Hierarchie[$categorie]['super-categorie'])) {
-          foreach ($Hierarchie[$categorie]['super-categorie'] as $superCategorie) {
+        if (isset(Ressource::getHierarchie()[$categorie]['super-categorie'])) {
+          foreach (Ressource::getHierarchie()[$categorie]['super-categorie'] as $superCategorie) {
             $superCategoriesSuperieures[$superCategorie] = $superCategorie;
           }
         }
@@ -89,10 +87,9 @@ class Ingredient
 
   public function getSousCategorie()
   {
-    global $Hierarchie;
     $res = [];
-    if (isset($Hierarchie[$this->nom]['sous-categorie'])) {
-      $res = $Hierarchie[$this->nom]['sous-categorie'];
+    if (isset(Ressource::getHierarchie()[$this->nom]['sous-categorie'])) {
+      $res = Ressource::getHierarchie()[$this->nom]['sous-categorie'];
     }
 
     return $res;

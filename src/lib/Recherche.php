@@ -13,6 +13,8 @@
 
 namespace Cocktail;
 
+require_once __DIR__.'/Ingredient.php';
+
 // Exception levée en cas de chaîne de recherche avec un nombre impair de
 // caractères de début ou de fin de citation.
 //
@@ -37,7 +39,7 @@ class Recherche
   private $ingredientsDesires;
   private $ingredientsProscrits;
   private $chainesNonReconnues;
-  private $chaine;
+  private $recherche;
 
   // Ce constructeur peut lancer une exception de type
   // [ExceptionRechercheCitationNonTerminee] si [$chaineDeRecherche] possède
@@ -207,7 +209,7 @@ class Recherche
         'initialeEstCitation',
         function () {
           if (!$this->initialeEstCitation()) {
-            throw new ExceptionRechercheCitationNonTerminee('Citation fermante manquante dans la chaîne: '.$postChaine);
+            throw new ExceptionRechercheCitationNonTerminee('Citation fermante manquante dans la chaîne de recherche');
           }
           $this->chercheProchainCaractere();
         }));

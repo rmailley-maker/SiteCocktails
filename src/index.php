@@ -32,7 +32,7 @@ if (isset($_GET['recherche'])) {
               <input type="submit" value="Rechercher" />
             </form>
           </li>
-          <li><?php include_once 'zone_utilisateur.php'; ?></li>
+          <li><?php require_once __DIR__.'/zone_utilisateur.php'; ?></li>
         </ul>
       </nav>
     </header>
@@ -40,7 +40,7 @@ if (isset($_GET['recherche'])) {
 <?php $pagesPossibles = ['navigation', 'recettesPreferees', 'recherche', 'inscription'];
 if (isset($_GET['page'])) {
   if (in_array($_GET['page'], $pagesPossibles)) {
-    include $_GET['page'].'.php';
+    require_once __DIR__.'/'.$_GET['page'].'.php';
   } else { ?>
       <h1>Erreur 404&nbsp;: Page non trouv&eacute;e</h1>
 <?php }

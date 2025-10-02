@@ -1,5 +1,4 @@
 <?php
-global $Recettes;
 require_once __DIR__.'/lib/Cocktail.php';
 
 use Cocktail\ExceptionRechercheCitationNonTerminee;
@@ -45,11 +44,10 @@ use Cocktail\ExceptionRechercheCitationNonTerminee;
     $indicesRecettesCourants = Cocktail\RecetteCorrespondante::getRecettesPossedantIngredients([$ingredient]);
     $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
   }
-  require_once 'resources/Donnees.inc.php';
   // TODO:
   // Créer un tableau par différenciation c'est moche, il faudrait une fonction
   // dans lib/Recette.php pour chercher les recettes sans ingrédient(s) donnés.
-  $recettesProscrites = $Recettes;
+  $recettesProscrites = Cocktail\Ressource::getRecettes();
   foreach ($recettesProscrites as $indiceRecette => $recette) {
     if (isset($recette['index'])) {
       foreach ($recherche->getIngredientsProscrits() as $ingredient) {

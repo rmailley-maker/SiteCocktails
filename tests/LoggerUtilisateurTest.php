@@ -45,8 +45,9 @@ final class LoggerUtilisateurTest extends TestCase
     $this->assertTrue(login_valide('ThomAs2005'));
   }
 
-  public function testNomPrenomVide() {
-      $this->assertTrue(nom_prenom_valide(''));
+  public function testNomPrenomVide()
+  {
+    $this->assertTrue(nom_prenom_valide(''));
   }
 
   public function testNomPrenomTiretsNonEncadreesParDesLettres()
@@ -112,8 +113,9 @@ final class LoggerUtilisateurTest extends TestCase
     $this->assertTrue(nom_prenom_valide("prénom avec  tout-mél'ANgée"));
   }
 
-  public function testDateNaissanceVide() {
-      $this->assertTrue(date_naissance_valide(''));
+  public function testDateNaissanceVide()
+  {
+    $this->assertTrue(date_naissance_valide(''));
   }
 
   public function testDateNaissanceFormatInvalide()

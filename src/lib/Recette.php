@@ -2,9 +2,9 @@
 
 namespace Cocktail;
 
-include __DIR__.'/../resources/Donnees.inc.php';
-include __DIR__.'/Ingredient.php';
+require_once __DIR__.'/Ingredient.php';
 require_once __DIR__.'/Exception.php';
+require_once __DIR__.'/Ressource.php';
 
 class ExceptionRecetteInexistante extends Exception\ExceptionCocktail
 {
@@ -27,8 +27,7 @@ class Recette
    */
   public function __construct($indice)
   {
-    global $Recettes;
-    if ($indice < 0 || $indice > count($Recettes)) {
+    if ($indice < 0 || $indice > count(Ressource::getRecettes())) {
       throw new ExceptionRecetteInexistante('Cette recette n\'existe pas');
     }
     $this->indice = $indice;
@@ -47,10 +46,9 @@ class Recette
    */
   public static function getRecettesPossedantIngredients(array $categoriesSouhaites): array
   {
-    global $Recettes;
     $res = [];
     // On parcourt toutes les recettes.
-    foreach ($Recettes as $indice => $recette) {
+    foreach (Ressource::getRecettes() as $indice => $recette) {
       $recetteCourante = new Recette($indice);
       // On récupères les ingrédients à l'indice 'index' de chaque recette.
       $lesIngredients = $recetteCourante->getIndex();
@@ -99,9 +97,8 @@ class Recette
    */
   private function getInformations(string $informationNecessaire)
   {
-    global $Recettes;
     $information = [];
-    foreach ($Recettes as $recette) {
+    foreach (Ressource::getRecettes() as $recette) {
       if ($recette['titre'] == $this->getTitre()) {
         // Si on veut les ingredients détaillés, on doit retirer les '|' entre chaque ingredient.
         if ('ingredients' == $informationNecessaire) {
@@ -120,9 +117,7 @@ class Recette
    */
   public function getTitre(): string
   {
-    global $Recettes;
-
-    return $Recettes[$this->indice]['titre'];
+    return Ressource::getRecettes()[$this->indice]['titre'];
   }
 
   protected function afficherDivOuvrante()
