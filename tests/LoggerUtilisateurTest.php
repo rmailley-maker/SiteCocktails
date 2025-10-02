@@ -112,6 +112,10 @@ final class LoggerUtilisateurTest extends TestCase
     $this->assertTrue(nom_prenom_valide("prénom avec  tout-mél'ANgée"));
   }
 
+  public function testDateNaissanceVide() {
+      $this->assertTrue(date_naissance_valide(''));
+  }
+
   public function testDateNaissanceFormatInvalide()
   {
     $this->assertFalse(date_naissance_valide('date avec format invalide'));

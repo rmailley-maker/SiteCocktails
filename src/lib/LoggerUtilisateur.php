@@ -100,6 +100,10 @@ function est_nom_ou_prenom_valide($nom_ou_prenom): bool
 
 function est_date_naissance_valide($date_naissance): bool
 {
+  if (0 == strlen($date_naissance)) {
+    return true;
+  }
+
   $format_date_correct = preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/', $date_naissance);
   if (!$format_date_correct) {
     return false;
