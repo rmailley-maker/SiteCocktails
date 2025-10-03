@@ -23,7 +23,7 @@ if (isset($_GET['recette'])) {
   exit(0);
 }
 if (isset($_GET['categorieCourante'])) {
-  $categorieCourante = $_GET['categorieCourante'];
+  $categorieCourante = str_replace('_', ' ', $_GET['categorieCourante']);
   if (isset($_SESSION['fil'])) {
     $filAriane = $_SESSION['fil'];
   }
@@ -52,7 +52,8 @@ if (false !== $indice) {
 $_SESSION['fil'] = $filAriane;
 
 foreach ($filAriane as $categorie) {
-  $affichageFilAriane .= "<a href=\"?page=navigation&categorieCourante=$categorie\">".$categorie.'</a> / ';
+  $affichageFilAriane .= '<a href="?page=navigation&categorieCourante='.str_replace(' ', '_', $categorie).
+          '">'.$categorie.'</a> / ';
 }
 // On souhaite retirer le dernier slash du fil ariane.
 echo rtrim($affichageFilAriane, ' / ');
@@ -62,12 +63,11 @@ echo rtrim($affichageFilAriane, ' / ');
 <?php
 // affichage des sous-catégories de la catégorie courante.
 if (!empty($sousCategories)) {
-  foreach ($sousCategories as $categorie) {
-    echo "
-            <li><a href=\"?page=navigation&categorieCourante=$categorie\">".$categorie.'</a></li>
-';
+  foreach ($sousCategories as $categorie) {?>
+        <li><a href="?page=navigation&categorieCourante=<?php echo str_replace(' ', '_', $categorie); ?>">
+            <?php echo $categorie; ?></a></li>
+<?php }
   }
-}
 ?>
   </ul>
 </nav>
