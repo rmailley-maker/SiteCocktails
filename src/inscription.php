@@ -12,6 +12,16 @@ if (isset($_POST['inscrire'])) {
       $_POST['inscription_prenom'],
       $_POST['inscription_date_naissance']
     );
+    LoggerUtilisateur\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
+
+    /* On fait cette instruction car on a inscription.php et zone_utilisateur.php qui essayent en même temps
+        d'accéder à la variable de session login. Il se peut que zone_utilisateur.php s'exécute avant
+        inscription.php et donc qu'il accède à la variable avant qu'elle ne soit mis à jour ici,
+        ce qui fait que l'utilisateur sera connecté, mais ne le verra pas, et devra rafraichir la page
+        pour que ça se mette à jour. On fait donc le rafraichissement ici.
+    */
+    header('Location: index.php');
+
     $reponseRenvoyee = 'Inscription réussi !';
   } catch (Exception $e) {
     $reponseRenvoyee = 'Erreur : '.$e->getMessage();
