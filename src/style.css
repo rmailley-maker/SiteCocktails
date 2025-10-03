@@ -45,7 +45,7 @@ header a, header a:visited, article a, article a:visited {
     color: black;
 }
 
-header a:hover, header button:hover, header input[type="submit"]:hover {
+header a:hover, header button:hover, input[type="submit"]:hover {
     background-color: grey;
     color: white;
 }
