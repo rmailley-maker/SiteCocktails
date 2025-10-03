@@ -6,20 +6,20 @@ namespace Cocktail;
 //       Pour le moment on laisse comme ça, même si c'est horrible niveau
 //       performance.
 
-// require __DIR__.'/../resources/Donnees.inc.php';
+require __DIR__.'/../resources/Donnees.inc.php';
 
 class Ressource
 {
   public static function getHierarchie()
   {
-    require __DIR__.'/../resources/Donnees.inc.php';
+    global $Hierarchie;
 
     return $Hierarchie;
   }
 
   public static function getRecettes()
   {
-    require __DIR__.'/../resources/Donnees.inc.php';
+    global $Recettes;
 
     return $Recettes;
   }
