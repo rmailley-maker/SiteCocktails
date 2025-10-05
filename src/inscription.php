@@ -50,5 +50,5 @@ if (isset($_POST['inscrire'])) {
             <input type="submit" name="inscrire" value="M'inscrire" />
         </fieldset>
     </form>
-    <p><?php echo $reponseRenvoyee; ?></>
+    <p><?php echo $reponseRenvoyee; ?></p>
 </div>

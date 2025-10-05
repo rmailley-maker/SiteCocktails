@@ -4,7 +4,6 @@ require_once __DIR__.'/lib/Cocktail.php';
 use Cocktail\ExceptionRechercheCitationNonTerminee;
 
 ?>
-<article>
   <section>
   <h1>Recherche de recettes</h1>
   <h2>Informations sur la recherche</h2>
@@ -93,4 +92,3 @@ use Cocktail\ExceptionRechercheCitationNonTerminee;
     </p>
     <?php } ?>
   </section>
-</article>

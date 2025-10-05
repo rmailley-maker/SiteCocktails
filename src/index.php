@@ -40,11 +40,17 @@ if (isset($_GET['recherche'])) {
 <?php $pagesPossibles = ['navigation', 'recettesPreferees', 'recherche', 'inscription'];
 if (isset($_GET['page'])) {
   if (in_array($_GET['page'], $pagesPossibles)) {
-    require_once __DIR__.'/'.$_GET['page'].'.php';
-  } else { ?>
+    if ('navigation' == $_GET['page']) {
+      require_once __DIR__.'/'.$_GET['page'].'.php';
+    } else { ?>
+        <article>
+            <?php require_once __DIR__.'/'.$_GET['page'].'.php'; ?>
+        </article>
+      <?php }
+    } else { ?>
       <h1>Erreur 404&nbsp;: Page non trouv&eacute;e</h1>
 <?php }
-  } else { ?>
+    } else { ?>
       <div class="accueil">
         <h1>Bienvenue sur le site de cocktails</h1>
         <p>Cliquez sur "Navigation" pour découvrir les différentes recettes !</p>
