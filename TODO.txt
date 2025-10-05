@@ -4,10 +4,6 @@ la moitié des points, 11% je ne la tiens jamais à jour donc bon, hein....
 ah et 38% je ne sais pas faire un pourcentage cohérent:
 
 PARTIE index.php:
-- bouger les balises <article> dans index.php histoire de ne pas répéter du
-  code inutile dans toutes les pages (faire une exception pour l'inclusion
-  de navigation.php qui a une <nav> en plus qui doit être ajoutée avant
-  <article>)
 - ajouter des flexbox et des media-queries pour les différents formulaires,
   histoire d'avoir un bon rendu même sur petites résolutions
 - ajouter une <section> "display: hidden" par défaut en tant que première
