@@ -12,3 +12,4 @@ require_once __DIR__.'/Ingredient.php';
 require_once __DIR__.'/Recette.php';
 require_once __DIR__.'/Recherche.php';
 require_once __DIR__.'/RecetteCorrespondante.php';
+require_once __DIR__.'/LoggerUtilisateur.php';

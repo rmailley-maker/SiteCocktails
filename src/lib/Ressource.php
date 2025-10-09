@@ -2,10 +2,6 @@
 
 namespace Cocktail;
 
-// TODO: réécrire ce code, probablement en utilisant le mot-clef global.
-//       Pour le moment on laisse comme ça, même si c'est horrible niveau
-//       performance.
-
 require __DIR__.'/../resources/Donnees.inc.php';
 
 class Ressource
@@ -22,5 +18,18 @@ class Ressource
     global $Recettes;
 
     return $Recettes;
+  }
+
+  public static function getUtilisateurs()
+  {
+    if (!file_exists(__DIR__.'/../Utilisateur.inc.php')) {
+      file_put_contents(__DIR__.'/../Utilisateur.inc.php', '<?php $tousLesUtilisateurs= array();?>');
+
+      return [];
+    } else {
+      require __DIR__.'/../Utilisateur.inc.php';
+
+      return $tousLesUtilisateurs;
+    }
   }
 }

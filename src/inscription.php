@@ -1,24 +1,27 @@
 <?php
-require_once __DIR__.'/lib/LoggerUtilisateur.php';
-require_once __DIR__.'/donneesUtilisateurs/Utilisateur.inc.php';
+
+use Cocktail\Ressource;
+
+require_once __DIR__.'/lib/Cocktail.php';
+
 $reponseRenvoyee = '';
 
 $nomEnregistree = '';
 $prenomEnregistree = '';
 $dateEnregistree = '';
 
-global $tousLesUtilisateurs;
+$tousLesUtilisateurs = Ressource::getUtilisateurs();
 
 if (isset($_POST['inscrire'])) {
   try {
-    LoggerUtilisateur\inscrire(
+    Cocktail\inscrire(
       $_POST['inscription_login'],
       $_POST['inscription_mot_de_passe'],
       $_POST['inscription_nom'],
       $_POST['inscription_prenom'],
       $_POST['inscription_date_naissance']
     );
-    LoggerUtilisateur\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
+    Cocktail\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
 
     /* On fait cette instruction car on a inscription.php et zone_utilisateur.php qui essayent en même temps
         d'accéder à la variable de session login. Il se peut que zone_utilisateur.php s'exécute avant
@@ -32,7 +35,7 @@ if (isset($_POST['inscrire'])) {
   }
 } elseif (isset($_POST['profil'])) {
   try {
-    \LoggerUtilisateur\modifierProfil(
+    Cocktail\modifierProfil(
       $_POST['inscription_nom'],
       $_POST['inscription_prenom'],
       $_POST['inscription_date_naissance']

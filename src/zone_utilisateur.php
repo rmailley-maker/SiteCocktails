@@ -6,9 +6,9 @@ $reponseRenvoyee = '';
 
 try {
   if (isset($_POST['connecter'])) {
-    LoggerUtilisateur\connecter($_POST['connexion_login'], $_POST['connexion_mot_de_passe']);
+    Cocktail\connecter($_POST['connexion_login'], $_POST['connexion_mot_de_passe']);
   } elseif (isset($_GET['deconnecter'])) {
-    LoggerUtilisateur\deconnecter();
+    Cocktail\deconnecter();
     header('Location: index.php');
   }
 } catch (Exception $e) {

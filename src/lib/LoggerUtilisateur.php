@@ -3,13 +3,13 @@
 // TODO: fusionner dans l'espace de nom Cocktail\LoggerUtilisateur ?
 // TODO: supprimer les globals, créer une méthode dans lib/Ressource.php ?
 
-namespace LoggerUtilisateur;
+namespace Cocktail;
 
 require_once __DIR__.'/Exception.php';
 // TODO: supprimer ce fichier "privé".
-require_once __DIR__.'/../donneesUtilisateurs/Utilisateur.inc.php';
+require_once __DIR__.'/Ressource.php';
 
-class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
+class ExceptionUtilisateur extends Exception\ExceptionCocktail
 {
   public function __construct(
     $message,
@@ -36,7 +36,7 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
     throw new ExceptionUtilisateur('Le prénom est dans un format invalide');
   }
 
-  global $tousLesUtilisateurs;
+  $tousLesUtilisateurs = Ressource::getUtilisateurs();
 
   if (isset($tousLesUtilisateurs[$nomUtilisateur])) {
     throw new ExceptionUtilisateur('Un compte avec ce login existe déjà');
@@ -48,7 +48,7 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
     'date_naissance' => $date_naissance,
   ];
 
-  $ecriture_reussi = file_put_contents(__DIR__.'/../donneesUtilisateurs/Utilisateur.inc.php',
+  $ecriture_reussi = file_put_contents(__DIR__.'/../Utilisateur.inc.php',
     '<?php $tousLesUtilisateurs='.
     var_export($tousLesUtilisateurs, true).
     ';?>');
@@ -66,7 +66,7 @@ function connecter($nomUtilisateur, $motDePasse)
     throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
   }
 
-  global $tousLesUtilisateurs;
+  $tousLesUtilisateurs = Ressource::getUtilisateurs();
 
   if (!isset($tousLesUtilisateurs[$nomUtilisateur])) {
     throw new ExceptionUtilisateur("Aucun compte avec ce login n'existe");
@@ -81,7 +81,7 @@ function connecter($nomUtilisateur, $motDePasse)
 
 function modifierProfil($nom, $prenom, $date_naissance)
 {
-  global $tousLesUtilisateurs;
+  $tousLesUtilisateurs = Ressource::getUtilisateurs();
 
   if (!est_nom_ou_prenom_valide($nom)) {
     throw new ExceptionUtilisateur('Le nom de famille est dans un format invalide');
@@ -98,7 +98,7 @@ function modifierProfil($nom, $prenom, $date_naissance)
   $tousLesUtilisateurs[$_SESSION['login']]['prenom'] = $prenom;
   $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'] = $date_naissance;
 
-  $ecriture_reussi = file_put_contents(__DIR__.'/../donneesUtilisateurs/Utilisateur.inc.php',
+  $ecriture_reussi = file_put_contents(__DIR__.'/../Utilisateur.inc.php',
     '<?php $tousLesUtilisateurs='.
     var_export($tousLesUtilisateurs, true).
     ';?>');
