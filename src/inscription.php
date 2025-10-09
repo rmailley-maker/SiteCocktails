@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__.'/lib/LoggerUtilisateur.php';
-require_once __DIR__.'/resources/Utilisateur.inc.php';
+require_once __DIR__.'/donneesUtilisateurs/Utilisateur.inc.php';
 $reponseRenvoyee = '';
 
 $nomEnregistree = '';
@@ -67,19 +67,19 @@ if (isset($_POST['inscrire'])) {
 
             <label for="nom">Nom de famille&nbsp;:</label>
             <input type="text" id="nom" name="inscription_nom"
-                   value="<?php if (isset($_SESSION['login'])) {
+                   value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['nom'])) {
                      echo $tousLesUtilisateurs[$_SESSION['login']]['nom'];
                    } ?>" /> <br />
 
             <label for="prenom">Prénom&nbsp;: </label>
             <input type="text" id="prenom" name="inscription_prenom"
-                   value="<?php if (isset($_SESSION['login'])) {
+                   value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['prenom'])) {
                      echo $tousLesUtilisateurs[$_SESSION['login']]['prenom'];
                    } ?>"/> <br />
 
             <label for="date_naissance">Date de naissance&nbsp;:</label>
             <input type="date" id="date_naissance" name="inscription_date_naissance"
-                   value="<?php if (isset($_SESSION['login'])) {
+                   value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['date_naissance'])) {
                      echo $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'];
                    } ?>"/> <br />
 
