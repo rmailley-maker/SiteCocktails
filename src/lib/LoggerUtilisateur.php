@@ -7,7 +7,7 @@ namespace LoggerUtilisateur;
 
 require_once __DIR__.'/Exception.php';
 // TODO: supprimer ce fichier "privé".
-require_once __DIR__.'/../resources/Utilisateur.inc.php';
+require_once __DIR__.'/../donneesUtilisateurs/Utilisateur.inc.php';
 
 class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
 {
@@ -48,7 +48,7 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
     'date_naissance' => $date_naissance,
   ];
 
-  $ecriture_reussi = file_put_contents(__DIR__.'/../resources/Utilisateur.inc.php',
+  $ecriture_reussi = file_put_contents(__DIR__.'/../donneesUtilisateurs/Utilisateur.inc.php',
     '<?php $tousLesUtilisateurs='.
     var_export($tousLesUtilisateurs, true).
     ';?>');
@@ -98,14 +98,14 @@ function modifierProfil($nom, $prenom, $date_naissance)
   $tousLesUtilisateurs[$_SESSION['login']]['prenom'] = $prenom;
   $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'] = $date_naissance;
 
-    $ecriture_reussi = file_put_contents(__DIR__.'/../resources/Utilisateur.inc.php',
-        '<?php $tousLesUtilisateurs='.
-        var_export($tousLesUtilisateurs, true).
-        ';?>');
+  $ecriture_reussi = file_put_contents(__DIR__.'/../donneesUtilisateurs/Utilisateur.inc.php',
+    '<?php $tousLesUtilisateurs='.
+    var_export($tousLesUtilisateurs, true).
+    ';?>');
 
-    if (!$ecriture_reussi) {
-        throw new ExceptionUtilisateur("erreur d'écriture");
-    }
+  if (!$ecriture_reussi) {
+    throw new ExceptionUtilisateur("erreur d'écriture");
+  }
 }
 
 function deconnecter()
