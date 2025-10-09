@@ -67,15 +67,21 @@ if (isset($_POST['inscrire'])) {
 
             <label for="nom">Nom de famille&nbsp;:</label>
             <input type="text" id="nom" name="inscription_nom"
-                   value="<?php echo $tousLesUtilisateurs[$_SESSION['login']]['nom']; ?>" /> <br />
+                   value="<?php if (isset($_SESSION['login'])) {
+                     echo $tousLesUtilisateurs[$_SESSION['login']]['nom'];
+                   } ?>" /> <br />
 
             <label for="prenom">Prénom&nbsp;: </label>
             <input type="text" id="prenom" name="inscription_prenom"
-                   value="<?php echo $tousLesUtilisateurs[$_SESSION['login']]['prenom']; ?>"/> <br />
+                   value="<?php if (isset($_SESSION['login'])) {
+                     echo $tousLesUtilisateurs[$_SESSION['login']]['prenom'];
+                   } ?>"/> <br />
 
             <label for="date_naissance">Date de naissance&nbsp;:</label>
             <input type="date" id="date_naissance" name="inscription_date_naissance"
-                   value="<?php echo $tousLesUtilisateurs[$_SESSION['login']]['date_naissance']; ?>"/> <br />
+                   value="<?php if (isset($_SESSION['login'])) {
+                     echo $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'];
+                   } ?>"/> <br />
 
             <input type="submit"
                    name="<?php
