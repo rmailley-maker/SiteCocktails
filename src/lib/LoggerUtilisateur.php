@@ -9,8 +9,6 @@ require_once __DIR__.'/Exception.php';
 // TODO: supprimer ce fichier "privé".
 require_once __DIR__.'/../resources/Utilisateur.inc.php';
 
-// TODO : modifier la structure de Utilisateur.inc.php pour stocker plusieurs utilisateur
-
 class ExceptionUtilisateur extends \Cocktail\Exception\ExceptionCocktail
 {
   public function __construct(
@@ -79,6 +77,35 @@ function connecter($nomUtilisateur, $motDePasse)
 
   $_SESSION['login'] = $nomUtilisateur;
   $_SESSION['mot_de_passe'] = $motDePasse;
+}
+
+function modifierProfil($nom, $prenom, $date_naissance)
+{
+  global $tousLesUtilisateurs;
+
+  if (!est_nom_ou_prenom_valide($nom)) {
+    throw new ExceptionUtilisateur('Le nom de famille est dans un format invalide');
+  }
+  if (!est_nom_ou_prenom_valide($prenom)) {
+    throw new ExceptionUtilisateur('Le prénom est dans un format invalide');
+  }
+
+  if (!est_date_naissance_valide($date_naissance)) {
+    throw new ExceptionUtilisateur('Vous devez avoir plus de 18 ans');
+  }
+
+  $tousLesUtilisateurs[$_SESSION['login']]['nom'] = $nom;
+  $tousLesUtilisateurs[$_SESSION['login']]['prenom'] = $prenom;
+  $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'] = $date_naissance;
+
+    $ecriture_reussi = file_put_contents(__DIR__.'/../resources/Utilisateur.inc.php',
+        '<?php $tousLesUtilisateurs='.
+        var_export($tousLesUtilisateurs, true).
+        ';?>');
+
+    if (!$ecriture_reussi) {
+        throw new ExceptionUtilisateur("erreur d'écriture");
+    }
 }
 
 function deconnecter()

@@ -1,7 +1,13 @@
 <?php
 require_once __DIR__.'/lib/LoggerUtilisateur.php';
-
+require_once __DIR__.'/resources/Utilisateur.inc.php';
 $reponseRenvoyee = '';
+
+$nomEnregistree = '';
+$prenomEnregistree = '';
+$dateEnregistree = '';
+
+global $tousLesUtilisateurs;
 
 if (isset($_POST['inscrire'])) {
   try {
@@ -21,33 +27,70 @@ if (isset($_POST['inscrire'])) {
         pour que ça se mette à jour. On fait donc le rafraichissement ici.
     */
     header('Location: index.php');
-
-    $reponseRenvoyee = 'Inscription réussi !';
+  } catch (Exception $e) {
+    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
+  }
+} elseif (isset($_POST['profil'])) {
+  try {
+    \LoggerUtilisateur\modifierProfil(
+      $_POST['inscription_nom'],
+      $_POST['inscription_prenom'],
+      $_POST['inscription_date_naissance']
+    );
+    $reponseRenvoyee = 'Le profil a bien été modifié';
   } catch (Exception $e) {
     $reponseRenvoyee = 'Erreur : '.$e->getMessage();
   }
 }
 ?>
 <div class="inscription">
-    <h1>Inscription</h1>
+    <h1><?php
+            if (isset($_GET['profil'])) {
+              echo 'Profil';
+            } else {
+              echo 'Inscription';
+            }
+?></h1>
     <form method="post">
         <fieldset title="Inscription" >
             <label for="inscription_login">Login(obligatoire)&nbsp;: </label>
-            <input type="text" id="inscription_login" name="inscription_login" required /> <br />
+            <input type="text" id="inscription_login" name="inscription_login" required
+            <?php if (isset($_GET['profil'])) {
+              echo 'disabled';
+            } ?>/> <br />
 
             <label for="login_mot_de_passe">Mot de passe&nbsp;: </label>
-            <input type="password" id="login_mot_de_passe" name="inscription_mot_de_passe" /> <br />
+            <input type="password" id="login_mot_de_passe" name="inscription_mot_de_passe"
+            <?php if (isset($_GET['profil'])) {
+              echo 'disabled';
+            } ?>/> <br />
 
             <label for="nom">Nom de famille&nbsp;:</label>
-            <input type="text" id="nom" name="inscription_nom" /> <br />
+            <input type="text" id="nom" name="inscription_nom"
+                   value="<?php echo $tousLesUtilisateurs[$_SESSION['login']]['nom']; ?>" /> <br />
 
             <label for="prenom">Prénom&nbsp;: </label>
-            <input type="text" id="prenom" name="inscription_prenom" /> <br />
+            <input type="text" id="prenom" name="inscription_prenom"
+                   value="<?php echo $tousLesUtilisateurs[$_SESSION['login']]['prenom']; ?>"/> <br />
 
             <label for="date_naissance">Date de naissance&nbsp;:</label>
-            <input type="date" id="date_naissance" name="inscription_date_naissance" /> <br />
+            <input type="date" id="date_naissance" name="inscription_date_naissance"
+                   value="<?php echo $tousLesUtilisateurs[$_SESSION['login']]['date_naissance']; ?>"/> <br />
 
-            <input type="submit" name="inscrire" value="M'inscrire" />
+            <input type="submit"
+                   name="<?php
+                   if (isset($_GET['profil'])) {
+                     echo 'profil';
+                   } else {
+                     echo 'inscrire';
+                   }?>"
+                   value="<?php
+            if (isset($_GET['profil'])) {
+              echo 'Modifier mon profil';
+            } else {
+              echo "M'inscrire";
+            }
+?>" />
         </fieldset>
     </form>
     <p><?php echo $reponseRenvoyee; ?></p>
