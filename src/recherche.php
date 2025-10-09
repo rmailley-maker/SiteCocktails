@@ -39,10 +39,8 @@ use Cocktail\ExceptionRechercheCitationNonTerminee;
 <?php $indicesRecettes = [];
   // TODO: que faire en cas de collision ?
   //       (ingrédient désiré et proscrit à la fois)
-  foreach ($recherche->getIngredientsDesires() as $ingredient) {
-    $indicesRecettesCourants = Cocktail\RecetteCorrespondante::getRecettesPossedantIngredients([$ingredient]);
-    $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
-  }
+  $indicesRecettesCourants = Cocktail\RecetteCorrespondante::getRecettesPossedantIngredients($recherche->getIngredientsDesires());
+  $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
   // TODO:
   // Créer un tableau par différenciation c'est moche, il faudrait une fonction
   // dans lib/Recette.php pour chercher les recettes sans ingrédient(s) donnés.

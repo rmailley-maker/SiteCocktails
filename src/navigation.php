@@ -74,7 +74,7 @@ if (!empty($sousCategories)) {
 <article>
   <div id="grille-recettes">
 <?php
-$indicesRecettesAAfficher = Recette::getRecettesPossedantIngredients((array) $categorieCourante);
+$indicesRecettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
 foreach ($indicesRecettesAAfficher as $indiceRecette) {
   try {
     $recetteCourante = new Recette($indiceRecette);
