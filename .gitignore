@@ -1,4 +1,4 @@
 /vendor/
 /.idea/
 /.php-cs-fixer.cache
-src/resources/Utilisateur.inc.php
+src/donneesUtilisateurs/Utilisateur.inc.php
