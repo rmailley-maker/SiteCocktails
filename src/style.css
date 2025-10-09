@@ -36,7 +36,7 @@ header > nav, header > nav ul li a, button, input[type="submit"] {
     border: black solid 2px;
 }
 
-li>* {
+li>*, div{
     display: inline-block;
 }
 
