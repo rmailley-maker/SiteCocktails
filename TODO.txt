@@ -4,8 +4,6 @@ la moitié des points, 11% je ne la tiens jamais à jour donc bon, hein....
 ah et 38% je ne sais pas faire un pourcentage cohérent:
 
 PARTIE index.php:
-- ajouter des flexbox et des media-queries pour les différents formulaires,
-  histoire d'avoir un bon rendu même sur petites résolutions
 - ajouter une <section> "display: hidden" par défaut en tant que première
   section de <article>. Celle-ci sera notre zone de notification de messages
   d'erreurs/d'info
@@ -17,9 +15,6 @@ PARTIE recherche.php:
   dans lib/Recette.php (recherche d'ingrédients manquants par ex)
 
 Conseils/Notes perso sur la PARTIE INSCRIPTION:
-- supprimer Donnees.inc.php du dépôt git
-- créer Donnees.inc.php en-dehors du repertoire src/resources, ajouter le
-  fichier au .gitignore
 - utiliser lib/Resource.php pour charger/sauvegarder les données
 - ne pas utiliser 'Header: location' pour l'inscription, juste réordonner
   le code pour que l'on vérifie si une inscription a lieu avant de faire les
