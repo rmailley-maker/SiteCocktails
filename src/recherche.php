@@ -58,7 +58,7 @@ use Cocktail\ExceptionRechercheCitationNonTerminee;
   $indicesRecettes = array_merge($indicesRecettes, array_keys($recettesProscrites));
   $recettesTriees = [];
   foreach ($indicesRecettes as $indiceRecette) {
-    $recette = new Cocktail\Recette($indiceRecette);
+    $recette = new Cocktail\Recette($indiceRecette, false);
     $ingredientsRecette = $recette->getIngredients();
     $intersectionDesire = array_intersect($recherche->getIngredientsDesires(), $ingredientsRecette);
     $intersectionProscrite = 0;
@@ -77,7 +77,7 @@ use Cocktail\ExceptionRechercheCitationNonTerminee;
     arsort($recettesTriees);
   }
   foreach ($recettesTriees as $indiceRecette => $score) {
-    $recette = new Cocktail\RecetteCorrespondante($indiceRecette, $recherche);
+    $recette = new Cocktail\RecetteCorrespondante($indiceRecette, false, $recherche);
     $recette->afficher(false);
   }
 } ?>

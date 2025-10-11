@@ -8,14 +8,14 @@ $sousCategories = [];
 // Si il y a l'indice 'recette' dans le tableau $_GET, cela correspond à l'affichage détaillée d'une recette.
 if (isset($_GET['recette'])) {
   try {
-    $recette = new Recette($_GET['recette']);
-    $score = null;
-    // On vérifie si on a également le score de correspondance fourni. Si oui, on l'affiche.
-    if (isset($_GET['score'])) {
-      $score = $_GET['score'];
-    } ?>
+    $estPrefere = false;
+    if (isset($_GET['prefere'])) {
+      $estPrefere = $_GET['prefere'];
+    }
+    $recette = new Recette($_GET['recette'], $estPrefere);
+    ?>
     <article>
-<?php $recette->afficher(true, $score); ?>
+<?php $recette->afficher(true); ?>
     </article>
 <?php } catch (Cocktail\ExceptionRecetteInexistante $e) {
   echo '<h2>Erreur 404: '.$e->getMessage().'</h2>';
@@ -77,7 +77,7 @@ if (!empty($sousCategories)) {
 $indicesRecettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
 foreach ($indicesRecettesAAfficher as $indiceRecette) {
   try {
-    $recetteCourante = new Recette($indiceRecette);
+    $recetteCourante = new Recette($indiceRecette, false);
   } catch (Cocktail\ExceptionRecetteInexistante $e) {
     echo 'Erreur 404: '.$e->getMessage();
   }

@@ -9,9 +9,9 @@ class RecetteCorrespondante extends Recette
   private $scoreCorrespondance;
   private $recherche;
 
-  public function __construct($indice, $recherche)
+  public function __construct($indice, $estRecettePreferee, $recherche)
   {
-    parent::__construct($indice);
+    parent::__construct($indice, $estRecettePreferee);
     // TODO: peut-être sémantiquement faux
     // Ici on utilise == de PHP, c'est peut-être pas ce qu'on veut ?
     // Il n'y a pas de .equals ou operator== comme en Java/C++...
@@ -31,7 +31,7 @@ class RecetteCorrespondante extends Recette
   {
     $recettesCorrespondantes = [];
     foreach (parent::getRecettesPossedantIngredients($categoriesSouhaites) as $r) {
-      $recettesCorrespondantes = new RecetteCorrespondante($r->getIndice(), $recherche);
+      $recettesCorrespondantes = new RecetteCorrespondante($r->getIndice(), false, $recherche);
     }
 
     return recettesCorrespondantes;

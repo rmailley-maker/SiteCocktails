@@ -93,6 +93,11 @@ li>p {
     max-width: 8rem;
 }
 
+.recette-titre > button {
+    border : 0;
+    font-size: 2rem;
+}
+
 .recette ul {
     list-style-type: "> ";
 }

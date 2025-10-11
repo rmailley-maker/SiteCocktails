@@ -9,13 +9,33 @@ if (isset($_GET['recherche'])) {
 <!DOCTYPE html>
 <html>
   <head>
-        <title><?php if (isset($_GET['page'])) {
-          echo ucfirst($_GET['page']);
-        } else {
-          echo 'Cocktails';
-        } ?></title>
-        <meta charset="utf-8"/>
-        <link rel="stylesheet" href="style.css" type="text/css" media="screen"/>
+      <title><?php if (isset($_GET['page'])) {
+        echo ucfirst($_GET['page']);
+      } else {
+        echo 'Cocktails';
+      } ?></title>
+      <meta charset="utf-8"/>
+      <link rel="stylesheet" href="style.css" type="text/css" media="screen"/>
+      <script>
+          //Cet évènement sur DOMContentLoaded est obligatoire pour
+          //associer l'évènement sur les boutons car sinon les boutons
+          // sont inconnus. En effet, les boutons sont du code généré avec PHP.
+          document.addEventListener("DOMContentLoaded", function() {
+              const coeurVide = "♡";
+              const coeurPlein = "❤️";
+              const lesBoutons = document.querySelectorAll("button");
+              lesBoutons.forEach(bouton => bouton.addEventListener("click", clicRecettePreferee));
+
+              function clicRecettePreferee() {
+                  if (this.textContent === coeurPlein) {
+                      this.textContent = coeurVide;
+                  } else {
+                      this.textContent = coeurPlein;
+                  }
+                  //TODO : synchronisation avec PHP grâce au fetch
+              }
+          });
+      </script>
   </head>
   <body>
     <header>

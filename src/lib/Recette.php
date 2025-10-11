@@ -20,17 +20,19 @@ class ExceptionRecetteInexistante extends Exception\ExceptionCocktail
 class Recette
 {
   private $indice;
+  private $estRecettePreferee;
 
   /**
    * @throws ExceptionRecetteInexistante si l'indice de la recette n'existe
    *                                     pas dans le tableau `$Recettes`
    */
-  public function __construct($indice)
+  public function __construct(int $indice, bool $estRecettePreferee)
   {
     if ($indice < 0 || $indice > count(Ressource::getRecettes())) {
       throw new ExceptionRecetteInexistante('Cette recette n\'existe pas');
     }
     $this->indice = $indice;
+    $this->estRecettePreferee = $estRecettePreferee;
   }
 
   public function getIndice(): int
@@ -49,7 +51,7 @@ class Recette
     $res = [];
     // On parcourt toutes les recettes.
     foreach (Ressource::getRecettes() as $indice => $recette) {
-      $recetteCourante = new Recette($indice);
+      $recetteCourante = new Recette($indice, false);
       // On récupères les ingrédients à l'indice 'index' de chaque recette.
       $lesIngredients = $recetteCourante->getIndex();
       foreach ($lesIngredients as $ingredientCourant) {
@@ -128,14 +130,23 @@ class Recette
 
   protected function afficherTitre(bool $detaille)
   {
+    // Pour savoir quel coeur on doit afficher dans le bouton
+    $coeurPlein = '❤️';
+    $coeurVide = '♡';
+    if ($this->estRecettePreferee) {
+      $coeur = $coeurPlein;
+    } else {
+      $coeur = $coeurVide;
+    }
     if ($detaille) { ?>
       <h2><?php echo $this->getTitre(); ?></h2>
       <?php } else { ?>
-      <a href="?page=navigation&recette=<?php echo $this->indice; ?>">
+      <a href="?page=navigation&recette=<?php echo $this->indice; ?>&prefere=<?php echo $this->estRecettePreferee; ?>">
       <?php echo $this->getTitre(); ?>
       </a>
-<?php }
-      }
+<?php } ?>
+       <button><?php echo $coeur; ?></button>
+  <?php }
 
   protected function afficherDeLImageALaDivFermante(bool $detaille)
   {
@@ -177,7 +188,7 @@ class Recette
    */
   public function afficher(bool $detaille)
   {
-    $this->afficherDivOuvrante($detaille);
+    $this->afficherDivOuvrante();
     $this->afficherTitre($detaille);
     $this->afficherDeLImageALaDivFermante($detaille);
   }
@@ -215,11 +226,4 @@ class Recette
   }
 }
 
-/*$recette1 = new Recette(4);
-$recette1->getAffichage(false);
-
-$recette2 = new Recette(0);
-$recette2->getAffichage(true);
-
-print_r(Recette::getRecettesPossedantIngredients((array) 'Framboise'));*/
 ?>
