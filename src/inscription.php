@@ -1,7 +1,6 @@
 <?php
 
 use Cocktail\Ressource;
-print_r($_POST);
 require_once __DIR__.'/lib/Cocktail.php';
 
 $reponseRenvoyee = '';
