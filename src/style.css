@@ -98,6 +98,10 @@ li>p {
     font-size: 2rem;
 }
 
+.recette-titre > button:hover {
+    filter: blur(1px);
+}
+
 .recette ul {
     list-style-type: "> ";
 }

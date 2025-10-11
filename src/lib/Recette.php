@@ -145,7 +145,7 @@ class Recette
       <?php echo $this->getTitre(); ?>
       </a>
 <?php } ?>
-       <button><?php echo $coeur; ?></button>
+       <button title="Informe si cette recette est préférée"><?php echo $coeur; ?></button>
   <?php }
 
   protected function afficherDeLImageALaDivFermante(bool $detaille)
