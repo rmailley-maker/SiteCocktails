@@ -141,11 +141,11 @@ class Recette
     if ($detaille) { ?>
       <h2><?php echo $this->getTitre(); ?></h2>
       <?php } else { ?>
-      <a href="?page=navigation&recette=<?php echo $this->indice; ?>&prefere=<?php echo $this->estRecettePreferee; ?>">
+      <a href="?page=navigation&recette=<?php echo $this->indice; ?>">
       <?php echo $this->getTitre(); ?>
       </a>
 <?php } ?>
-       <button title="Informe si cette recette est préférée"><?php echo $coeur; ?></button>
+       <button title="Informe si cette recette est préférée" value="<?php echo $this->indice; ?>"><?php echo $coeur; ?></button>
   <?php }
 
   protected function afficherDeLImageALaDivFermante(bool $detaille)
