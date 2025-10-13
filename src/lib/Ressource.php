@@ -22,6 +22,7 @@ class Ressource
 
   public static function getUtilisateurs()
   {
+    global $tousLesUtilisateurs;
     if (!file_exists(__DIR__.'/../Utilisateur.inc.php')) {
       file_put_contents(__DIR__.'/../Utilisateur.inc.php', '<?php $tousLesUtilisateurs= array();?>');
 

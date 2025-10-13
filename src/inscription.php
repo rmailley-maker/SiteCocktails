@@ -1,6 +1,7 @@
 <?php
 
 use Cocktail\Ressource;
+
 require_once __DIR__.'/lib/Cocktail.php';
 
 $reponseRenvoyee = '';
@@ -39,6 +40,7 @@ if (isset($_POST['inscrire'])) {
       $_POST['inscription_prenom'],
       $_POST['inscription_date_naissance']
     );
+    $tousLesUtilisateurs = Ressource::getUtilisateurs();
     $reponseRenvoyee = 'Le profil a bien été modifié';
   } catch (Exception $e) {
     $reponseRenvoyee = 'Erreur : '.$e->getMessage();
