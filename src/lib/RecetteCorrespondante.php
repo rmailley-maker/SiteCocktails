@@ -3,6 +3,18 @@
 namespace Cocktail;
 
 require_once __DIR__.'/Recette.php';
+require_once __DIR__.'/Exception.php';
+
+class ExceptionRecetteCorrespondanteSansScoreCalcule extends Exception\ExceptionCocktail
+{
+  public function __construct(
+    $message,
+    $code = 0,
+    ?Throwable $previous = null)
+  {
+    parent::__construct($message, $code, $previous);
+  }
+}
 
 class RecetteCorrespondante extends Recette
 {
@@ -31,11 +43,21 @@ class RecetteCorrespondante extends Recette
     // Si le nombre d'ingrédients est vide, cette ligne lance une exception.
     // Il devrait être impossible d'instancier une RecetteCorrespondante sans
     // ingrédients à rechercher donc cette vérification doit se faire en amont.
-    $this->scoreCorrespondance = ($intersectionDesire + $intersectionProscrite) / $recherche->getNombreIngredients();
+    $this->scoreCorrespondance = ($intersectionDesire + $intersectionProscrite)
+        / $recherche->getNombreIngredients();
     // Ici on fait du zèle avec Intval parceque floor retourne un flottant
     // (PHP... *soupir*) mais en pratique ça ne devrait rien changer, la
     // précision des entiers étant inférieure à celle des flottants.
     $this->scoreCorrespondance = intval(floor($this->scoreCorrespondance * 100.));
+  }
+
+  public function getScoreCorrespondance()
+  {
+    if (null === $this->scoreCorrespondance) {
+      throw new ExceptionRecetteCorrespondanteSansScoreCalcule('Score indéfini car non calculé.');
+    }
+
+    return $this->scoreCorrespondance;
   }
 
   protected function afficherTitre(bool $detaille)
@@ -50,9 +72,11 @@ class RecetteCorrespondante extends Recette
 
   public function afficher(bool $detaille)
   {
-    // TODO: throw si scoreCorrespondance pas calculé
+    if (null === $this->scoreCorrespondance) {
+      throw new ExceptionRecetteCorrespondanteSansScoreCalcule("Impossible d'afficher une recette correspondante sans score calculé.");
+    }
     if ($this->scoreCorrespondance <= 0) {
-      // return;
+      return;
     }
     parent::afficher($detaille);
   }
