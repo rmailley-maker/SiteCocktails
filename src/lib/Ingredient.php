@@ -3,6 +3,7 @@
 namespace Cocktail;
 
 require_once __DIR__.'/Ressource.php';
+require_once __DIR__.'/Exception.php';
 
 class ExceptionIngredientNonReconnu extends Exception\ExceptionCocktail
 {
