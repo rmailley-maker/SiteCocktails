@@ -4,9 +4,9 @@ require_once __DIR__.'/../src/lib/LoggerUtilisateur.php';
 
 use PHPUnit\Framework\TestCase;
 
-use function LoggerUtilisateur\est_date_naissance_valide as date_naissance_valide;
-use function LoggerUtilisateur\est_nom_ou_prenom_valide as nom_prenom_valide;
-use function LoggerUtilisateur\est_nom_utilisateur_valide as login_valide;
+use function Cocktail\est_date_naissance_valide as date_naissance_valide;
+use function Cocktail\est_nom_ou_prenom_valide as nom_prenom_valide;
+use function Cocktail\est_nom_utilisateur_valide as login_valide;
 
 final class LoggerUtilisateurTest extends TestCase
 {
