@@ -32,6 +32,10 @@ class RecetteCorrespondante extends Recette
     // Il devrait être impossible d'instancier une RecetteCorrespondante sans
     // ingrédients à rechercher donc cette vérification doit se faire en amont.
     $this->scoreCorrespondance = ($intersectionDesire + $intersectionProscrite) / $recherche->getNombreIngredients();
+    // Ici on fait du zèle avec Intval parceque floor retourne un flottant
+    // (PHP... *soupir*) mais en pratique ça ne devrait rien changer, la
+    // précision des entiers étant inférieure à celle des flottants.
+    $this->scoreCorrespondance = Intval(floor($this->scoreCorrespondance * 100.));
   }
 
   protected function afficherTitre(bool $detaille)
@@ -39,7 +43,7 @@ class RecetteCorrespondante extends Recette
     parent::afficherTitre($detaille); ?>
     <p>
       Correspondance&nbsp;:
-<?php printf('%3.0f%%', $this->scoreCorrespondance * 100.); ?>
+<?php printf('%3.0d%%', $this->scoreCorrespondance); ?>
     </p>
 <?php
   }

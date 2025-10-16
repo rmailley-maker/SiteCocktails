@@ -45,7 +45,7 @@ use Cocktail\RecetteCorrespondante;
     $recette->calculerScoreCorrespondance($recherche);
   }
   usort($recettesRecherchees, 'Cocktail\RecetteCorrespondante::compare');
-  foreach ($recettesRecherchees as $recette) {
+  foreach (array_reverse($recettesRecherchees) as $recette) {
     $recette->afficher(false);
   }
 } ?>
