@@ -61,7 +61,7 @@ class Recette
     $res = [];
     // On parcourt toutes les recettes.
     foreach (Ressource::getRecettes() as $indice => $recette) {
-      $recetteCourante = new Recette($indice, false);
+      $recetteCourante = new Recette($indice);
       // On récupères les ingrédients à l'indice 'index' de chaque recette.
       $lesIngredients = $recetteCourante->getIndex();
       foreach ($lesIngredients as $ingredientCourant) {
@@ -76,7 +76,7 @@ class Recette
               && in_array($categorieCouranteSouhaitee, $lesSuperCategories))
               || ($inverserRecherche
               && !in_array($categorieCouranteSouhaitee, $lesSuperCategories))) {
-            $res[$indice] = new $classe($indice, false);
+            $res[$indice] = new $classe($indice);
           }
         }
       }
