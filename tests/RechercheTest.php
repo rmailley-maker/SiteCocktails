@@ -119,7 +119,6 @@ final class CriteresDeRechercheTest extends TestCase
       [[], [], ['Citron"']],
       new Recherche('Citron"'));
     $this->expectException(ExceptionRechercheCitationNonTerminee::class);
-    new Recherche('"Citronvert ');
     new Recherche('"Jus de Citron" -Framboise "Citron vert Eau');
   }
 
