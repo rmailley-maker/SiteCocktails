@@ -35,7 +35,7 @@ class RecetteCorrespondante extends Recette
     // Ici on fait du zèle avec Intval parceque floor retourne un flottant
     // (PHP... *soupir*) mais en pratique ça ne devrait rien changer, la
     // précision des entiers étant inférieure à celle des flottants.
-    $this->scoreCorrespondance = Intval(floor($this->scoreCorrespondance * 100.));
+    $this->scoreCorrespondance = intval(floor($this->scoreCorrespondance * 100.));
   }
 
   protected function afficherTitre(bool $detaille)
@@ -59,7 +59,7 @@ class RecetteCorrespondante extends Recette
 
   public static function compare($recetteA, $recetteB)
   {
-    $diffScore = $recetteA->scoreCorrespondance - $recetteB->scoreCorrespondance;
+    $diffScore = $recetteB->scoreCorrespondance - $recetteA->scoreCorrespondance;
     if (0 === $diffScore) {
       return strcmp($recetteA->getTitre(), $recetteB->getTitre());
     }

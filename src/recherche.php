@@ -40,12 +40,12 @@ use Cocktail\RecetteCorrespondante;
 <?php
   $recettesDesirees = RecetteCorrespondante::getRecettesPossedantIngredients($recherche->getIngredientsDesires());
   $recettesProscrites = RecetteCorrespondante::getRecettesPossedantIngredients($recherche->getIngredientsProscrits(), true);
-  $recettesRecherchees = array_merge($recettesDesirees, $recettesProscrites);
+  $recettesRecherchees = array_unique(array_merge($recettesDesirees, $recettesProscrites), SORT_REGULAR);
   foreach ($recettesRecherchees as $recette) {
     $recette->calculerScoreCorrespondance($recherche);
   }
   usort($recettesRecherchees, 'Cocktail\RecetteCorrespondante::compare');
-  foreach (array_reverse($recettesRecherchees) as $recette) {
+  foreach ($recettesRecherchees as $recette) {
     $recette->afficher(false);
   }
 } ?>
