@@ -53,7 +53,7 @@ class Ingredient
    * @return array avec toutes les `string` super-catégories d'un ingrédient
    *               jusqu'à remonter à la super-catégorie 'Aliment'.
    */
-  public function getToutesSuperCategorie()
+  public function getToutesSupersCategories()
   {
     // tableau retourné avec toutes les super-catégories et l'ingrédient
     // lui-même.
@@ -61,26 +61,26 @@ class Ingredient
     // super-catégories directes de l'ingrédient concerné.
     // 'Aliment' n'a pas de super-catégorie.
     if (isset(Ressource::getHierarchie()[$this->nom]['super-categorie'])) {
-      $lesSuperCategorieCourantes = Ressource::getHierarchie()[$this->nom]['super-categorie'];
+      $lesSupersCategoriesCourantes = Ressource::getHierarchie()[$this->nom]['super-categorie'];
     }
     // on va remonter la "branche" des super-catégories jusqu'à la
     // super-catégorie "Aliment".
-    while (!empty($lesSuperCategorieCourantes)) {
+    while (!empty($lesSupersCategoriesCourantes)) {
       // ici, on stocke temporairement les super-catégories des catégories
       // actuelles
-      $superCategoriesSuperieures = [];
-      foreach ($lesSuperCategorieCourantes as $categorie) {
+      $supersCategoriesSuperieures = [];
+      foreach ($lesSupersCategoriesCourantes as $categorie) {
         $res[$categorie] = $categorie;
         if (isset(Ressource::getHierarchie()[$categorie]['super-categorie'])) {
           foreach (Ressource::getHierarchie()[$categorie]['super-categorie'] as $superCategorie) {
-            $superCategoriesSuperieures[$superCategorie] = $superCategorie;
+            $supersCategoriesSuperieures[$superCategorie] = $superCategorie;
           }
         }
       }
       // On transverse le tableau $superCategoriesSuperieures dans
-      // $lesSuperCategorieCourantes pour continuer les les itérations.
-      unset($lesSuperCategorieCourantes);
-      $lesSuperCategorieCourantes = $superCategoriesSuperieures;
+      // $lesSuperCategorieCourantes pour continuer les itérations.
+      unset($lesSupersCategoriesCourantes);
+      $lesSupersCategoriesCourantes = $supersCategoriesSuperieures;
     }
 
     return $res;
@@ -96,7 +96,3 @@ class Ingredient
     return $res;
   }
 }
-
-/* = new Ingredient('Cerise');
-print_r($ing1->getToutesSuperCategorie());
-print_r($ing1->getSousCategorie());*/

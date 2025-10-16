@@ -81,7 +81,7 @@ try {
   foreach ($recettesAAfficher as $recetteAAfficher) {
     $recetteAAfficher->afficher(false);
   }
-?>
+  ?>
   </div>
 </article>
 <?php

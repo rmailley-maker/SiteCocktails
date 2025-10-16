@@ -68,7 +68,7 @@ class Recette
         $ingredientObjet = new Ingredient($ingredientCourant);
         // Pour chaque ingrédient de chaque recette, on trouve ces
         // super-catégories.
-        $lesSuperCategories = $ingredientObjet->getToutesSuperCategorie();
+        $lesSuperCategories = $ingredientObjet->getToutesSupersCategories();
         // Si dans toutes les super-catégories, il y a l'ingrédient recherché
         // on met la recette dans le tableau 'res'.
         foreach ($categoriesSouhaites as $categorieCouranteSouhaitee) {

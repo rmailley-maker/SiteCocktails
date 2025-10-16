@@ -13,7 +13,6 @@ final class CriteresDeRechercheTest extends TestCase
   // les champs de l'objet [Recherche $actual].
   public function assertMatchingRecherche($expected, $actual)
   {
-    // fwrite(STDERR, print_r($actual, true));
     $this->assertSame($expected, [
       array_map(fn ($x) => $x->getNom(), $actual->getIngredientsDesires()),
       array_map(fn ($y) => $y->getNom(), $actual->getIngredientsProscrits()),

@@ -25,4 +25,14 @@ final class IngredientTest extends TestCase
     $this->expectException(ExceptionIngredientNonReconnu::class);
     new Ingredient('citron');
   }
+
+  public function testSousCategorieIngredientsFeuilles()
+  {
+    $this->assertSame([], new Ingredient('Menthe')->getSousCategorie());
+  }
+
+  public function testSuperCategorieAliment()
+  {
+    $this->assertSame([], new Ingredient('Aliment')->getToutesSupersCategories());
+  }
 }
