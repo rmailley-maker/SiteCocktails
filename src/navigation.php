@@ -33,57 +33,59 @@ if (isset($_GET['categorieCourante'])) {
 }
 try {
   $ing = new Cocktail\Ingredient($categorieCourante);
-} catch (Cocktail\ExceptionIngredientNonReconnu $e) {
-  echo 'Erreur 404: '.$e->getMessage();
-}
-$filAriane[] = $categorieCourante;
-$sousCategories = $ing->getSousCategorie();
 
-?>
+  $filAriane[] = $categorieCourante;
+  $sousCategories = $ing->getSousCategorie();
+
+  ?>
 <nav>
   <h3>Aliment courant</h3>
 <?php
-// construction de l'affichage du fil Ariane. On renverse la liste pour avoir en premier la première catégorie
-// sélectionnée
-$affichageFilAriane = '';
-// Je récupère l'indice de la categorieCourante dans le filAriane pour pouvoir supprimer les éléments se trouvant
-// après. Cela permet losque l'utilisateur, sélectionne une catégorie se trouvant déjà dans le fil ariane de
-// pouvoir afficher le chemin parcouru pour arriver à cette catégorie. En effet, il faut suppimer toutes les sous
-// catégories précédemment visitées à partir de la catégorie courante.
-$indice = array_search($categorieCourante, $filAriane);
-if (false !== $indice) {
-  $filAriane = array_slice($filAriane, 0, $indice + 1);
-}
-$_SESSION['fil'] = $filAriane;
+  // construction de l'affichage du fil Ariane. On renverse la liste pour avoir en premier la première catégorie
+  // sélectionnée
+  $affichageFilAriane = '';
+  // Je récupère l'indice de la categorieCourante dans le filAriane pour pouvoir supprimer les éléments se trouvant
+  // après. Cela permet losque l'utilisateur, sélectionne une catégorie se trouvant déjà dans le fil ariane de
+  // pouvoir afficher le chemin parcouru pour arriver à cette catégorie. En effet, il faut suppimer toutes les sous
+  // catégories précédemment visitées à partir de la catégorie courante.
+  $indice = array_search($categorieCourante, $filAriane);
+  if (false !== $indice) {
+    $filAriane = array_slice($filAriane, 0, $indice + 1);
+  }
+  $_SESSION['fil'] = $filAriane;
 
-foreach ($filAriane as $categorie) {
-  $affichageFilAriane .= '<a href="?page=navigation&categorieCourante='.str_replace(' ', '_', $categorie).
-          '">'.$categorie.'</a> / ';
-}
-// On souhaite retirer le dernier slash du fil ariane.
-echo rtrim($affichageFilAriane, ' / ');
-?>
+  foreach ($filAriane as $categorie) {
+    $affichageFilAriane .= '<a href="?page=navigation&categorieCourante='.str_replace(' ', '_', $categorie).
+            '">'.$categorie.'</a> / ';
+  }
+  // On souhaite retirer le dernier slash du fil ariane.
+  echo rtrim($affichageFilAriane, ' / ');
+  ?>
     <p>Sous-catégories&nbsp;:</p>
     <ul>
 <?php
-// affichage des sous-catégories de la catégorie courante.
-if (!empty($sousCategories)) {
-  foreach ($sousCategories as $categorie) {?>
+  // affichage des sous-catégories de la catégorie courante.
+  if (!empty($sousCategories)) {
+    foreach ($sousCategories as $categorie) {?>
         <li><a href="?page=navigation&categorieCourante=<?php echo str_replace(' ', '_', $categorie); ?>">
             <?php echo $categorie; ?></a></li>
 <?php }
-  }
-?>
+    }
+  ?>
   </ul>
 </nav>
 <article>
   <div id="grille-recettes">
 <?php
-$recettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
-foreach ($recettesAAfficher as $recetteAAfficher) {
-  $recetteAAfficher->afficher(false);
-}
+  $recettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
+  foreach ($recettesAAfficher as $recetteAAfficher) {
+    $recetteAAfficher->afficher(false);
+  }
 ?>
   </div>
 </article>
 <?php
+} catch (Cocktail\ExceptionIngredientNonReconnu $e) {
+  echo 'Erreur 404: '.$e->getMessage();
+}
+?>
