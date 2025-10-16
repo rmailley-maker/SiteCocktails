@@ -9,32 +9,29 @@ class RecetteCorrespondante extends Recette
   private $scoreCorrespondance;
   private $recherche;
 
-  public function __construct($indice, $estRecettePreferee, $recherche)
+  public function __construct($indice, $estRecettePreferee = false)
   {
     parent::__construct($indice, $estRecettePreferee);
+    $this->scoreCorrespondance = null;
+  }
+
+  public function calculerScoreCorrespondance($recherche)
+  {
     // TODO: peut-être sémantiquement faux
     // Ici on utilise == de PHP, c'est peut-être pas ce qu'on veut ?
     // Il n'y a pas de .equals ou operator== comme en Java/C++...
-    $intersectionDesire = array_intersect($recherche->getIngredientsDesires(), $this->getIngredients());
+    $ingredients = $this->getIngredients();
+    $intersectionDesire = count(array_intersect($recherche->getIngredientsDesires(), $ingredients));
     $intersectionProscrite = 0;
-    foreach ($recherche->getIngredientsProscrits() as $ingredient) {
-      if (!in_array($ingredient, $this->getIndex())) {
+    foreach ($recherche->getIngredientsProscrits() as $ingredientProscrit) {
+      if (!in_array($ingredientProscrit, $ingredients)) {
         ++$intersectionProscrite;
       }
     }
-    $this->scoreCorrespondance = (count($intersectionDesire) + $intersectionProscrite) / $recherche->getNombreIngredients();
-  }
-
-  // TODO: manque de surcharge de méthodes pour avoir correspondance de nom
-  //       avec la classe mère....
-  public static function getRecettesCorrespondantesPossedantIngredients(array $categoriesSouhaites, Recherche $recherche): array
-  {
-    $recettesCorrespondantes = [];
-    foreach (parent::getRecettesPossedantIngredients($categoriesSouhaites) as $r) {
-      $recettesCorrespondantes = new RecetteCorrespondante($r->getIndice(), false, $recherche);
-    }
-
-    return recettesCorrespondantes;
+    // Si le nombre d'ingrédients est vide, cette ligne lance une exception.
+    // Il devrait être impossible d'instancier une RecetteCorrespondante sans
+    // ingrédients à rechercher donc cette vérification doit se faire en amont.
+    $this->scoreCorrespondance = ($intersectionDesire + $intersectionProscrite) / $recherche->getNombreIngredients();
   }
 
   protected function afficherTitre(bool $detaille)
@@ -44,5 +41,25 @@ class RecetteCorrespondante extends Recette
       Correspondance&nbsp;:
 <?php printf('%3.0f%%', $this->scoreCorrespondance * 100.); ?>
     </p>
-<?php }
+<?php
   }
+
+  public function afficher(bool $detaille)
+  {
+    // TODO: throw si scoreCorrespondance pas calculé
+    if ($this->scoreCorrespondance <= 0) {
+      // return;
+    }
+    parent::afficher($detaille);
+  }
+
+  public static function compare($recetteA, $recetteB)
+  {
+    $diffScore = $recetteA->scoreCorrespondance - $recetteB->scoreCorrespondance;
+    if (0 === $diffScore) {
+      return strcmp($recetteA->getTitre(), $recetteB->getTitre());
+    }
+
+    return $diffScore;
+  }
+}

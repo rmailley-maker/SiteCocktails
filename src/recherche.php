@@ -2,6 +2,7 @@
 require_once __DIR__.'/lib/Cocktail.php';
 
 use Cocktail\ExceptionRechercheCitationNonTerminee;
+use Cocktail\RecetteCorrespondante;
 
 ?>
   <section>
@@ -36,48 +37,15 @@ use Cocktail\ExceptionRechercheCitationNonTerminee;
     </p>
 <?php } else { ?>
     <div id="grille-recettes">
-<?php $indicesRecettes = [];
-  // TODO: que faire en cas de collision ?
-  //       (ingrédient désiré et proscrit à la fois)
-  $indicesRecettesCourants = Cocktail\RecetteCorrespondante::getRecettesPossedantIngredients($recherche->getIngredientsDesires());
-  $indicesRecettes = array_merge($indicesRecettes, $indicesRecettesCourants);
-  // TODO:
-  // Créer un tableau par différenciation c'est moche, il faudrait une fonction
-  // dans lib/Recette.php pour chercher les recettes sans ingrédient(s) donnés.
-  $recettesProscrites = Cocktail\Ressource::getRecettes();
-  foreach ($recettesProscrites as $indiceRecette => $recette) {
-    if (isset($recette['index'])) {
-      foreach ($recherche->getIngredientsProscrits() as $ingredient) {
-        if (in_array($ingredient, $recette['index'])) {
-          unset($recettesProscrites[$indiceRecette]);
-        }
-      }
-    }
+<?php
+  $recettesDesirees = RecetteCorrespondante::getRecettesPossedantIngredients($recherche->getIngredientsDesires());
+  $recettesProscrites = RecetteCorrespondante::getRecettesPossedantIngredients($recherche->getIngredientsProscrits(), true);
+  $recettesRecherchees = array_merge($recettesDesirees, $recettesProscrites);
+  foreach ($recettesRecherchees as $recette) {
+    $recette->calculerScoreCorrespondance($recherche);
   }
-  // TODO: réécrire tout ça une fois l'API d'Ingredients/Recette stabilisée
-  $indicesRecettes = array_merge($indicesRecettes, array_keys($recettesProscrites));
-  $recettesTriees = [];
-  foreach ($indicesRecettes as $indiceRecette) {
-    $recette = new Cocktail\Recette($indiceRecette, false);
-    $ingredientsRecette = $recette->getIngredients();
-    $intersectionDesire = array_intersect($recherche->getIngredientsDesires(), $ingredientsRecette);
-    $intersectionProscrite = 0;
-    foreach ($recherche->getIngredientsProscrits() as $ingredient) {
-      if (!in_array($ingredient, $ingredientsRecette)) {
-        ++$intersectionProscrite;
-      }
-    }
-    $score = (count($intersectionDesire) + $intersectionProscrite) / $recherche->getNombreIngredients();
-    // TODO: bien comprendre les scores à 0% (relire Donnees.inc.php)
-    if (0 == $score) {
-      continue;
-    }
-    $recettesTriees[$indiceRecette] = $score;
-    // TODO: utiliser usort sur objet Recette au lieu de reconstruire.
-    arsort($recettesTriees);
-  }
-  foreach ($recettesTriees as $indiceRecette => $score) {
-    $recette = new Cocktail\RecetteCorrespondante($indiceRecette, false, $recherche);
+  usort($recettesRecherchees, 'Cocktail\RecetteCorrespondante::compare');
+  foreach ($recettesRecherchees as $recette) {
     $recette->afficher(false);
   }
 } ?>
