@@ -11,6 +11,7 @@ final class IngredientTest extends TestCase
   public function testIngredientReconnu()
   {
     $this->assertSame('Citron', strval(new Ingredient('Citron')));
+    $this->assertSame('Jus de fruits', strval(new Ingredient('Jus de fruits')));
   }
 
   public function testIngredientNonReconnuNonExistant()
