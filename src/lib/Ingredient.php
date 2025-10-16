@@ -49,9 +49,14 @@ class Ingredient
     return $this->nom;
   }
 
+  private static function tableauStringVersTableauIngredient($tableau)
+  {
+    return array_map(function ($x) { return new Ingredient($x); }, $tableau);
+  }
+
   /***
-   * @return array avec toutes les `string` super-catégories d'un ingrédient
-   *               jusqu'à remonter à la super-catégorie 'Aliment'.
+   * @return array avec tous les Ingrédients super-catégories d'un ingrédient
+   *               donné, jusqu'à remonter à la super-catégorie 'Aliment'.
    */
   public function getToutesSupersCategories()
   {
@@ -83,7 +88,7 @@ class Ingredient
       $lesSupersCategoriesCourantes = $supersCategoriesSuperieures;
     }
 
-    return $res;
+    return self::tableauStringVersTableauIngredient($res);
   }
 
   public function getSousCategorie()
@@ -93,6 +98,6 @@ class Ingredient
       $res = Ressource::getHierarchie()[$this->nom]['sous-categorie'];
     }
 
-    return $res;
+    return self::tableauStringVersTableauIngredient($res);
   }
 }

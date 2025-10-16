@@ -29,11 +29,14 @@ class RecetteCorrespondante extends Recette
 
   public function calculerScoreCorrespondance($recherche)
   {
-    // TODO: peut-être sémantiquement faux
-    // Ici on utilise == de PHP, c'est peut-être pas ce qu'on veut ?
-    // Il n'y a pas de .equals ou operator== comme en Java/C++...
-    $ingredients = $this->getIngredients();
-    $intersectionDesire = count(array_intersect($recherche->getIngredientsDesires(), $ingredients));
+    $ingredients = [$this->getIngredients()];
+    foreach ($ingredients[0] as $ingredient) {
+      $ingredients[] = $ingredient->getToutesSupersCategories();
+    }
+    $ingredients = array_unique(array_merge(...$ingredients), SORT_REGULAR);
+    $intersectionDesire = count(array_intersect(
+      $recherche->getIngredientsDesires(),
+      $ingredients));
     $intersectionProscrite = 0;
     foreach ($recherche->getIngredientsProscrits() as $ingredientProscrit) {
       if (!in_array($ingredientProscrit, $ingredients)) {
