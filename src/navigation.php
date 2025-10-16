@@ -1,8 +1,9 @@
 <?php
 
+require_once __DIR__.'/lib/Cocktail.php';
+
 use Cocktail\Recette;
 
-require_once __DIR__.'/lib/Cocktail.php';
 $filAriane = [];
 $sousCategories = [];
 // Si il y a l'indice 'recette' dans le tableau $_GET, cela correspond à l'affichage détaillée d'une recette.
@@ -30,7 +31,11 @@ if (isset($_GET['categorieCourante'])) {
 } else {
   $categorieCourante = 'Aliment';
 }
-$ing = new Cocktail\Ingredient($categorieCourante);
+try {
+  $ing = new Cocktail\Ingredient($categorieCourante);
+} catch (Cocktail\ExceptionIngredientNonReconnu $e) {
+  echo 'Erreur 404: '.$e->getMessage();
+}
 $filAriane[] = $categorieCourante;
 $sousCategories = $ing->getSousCategorie();
 
@@ -74,14 +79,9 @@ if (!empty($sousCategories)) {
 <article>
   <div id="grille-recettes">
 <?php
-$indicesRecettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
-foreach ($indicesRecettesAAfficher as $indiceRecette) {
-  try {
-    $recetteCourante = new Recette($indiceRecette, false);
-  } catch (Cocktail\ExceptionRecetteInexistante $e) {
-    echo 'Erreur 404: '.$e->getMessage();
-  }
-  $recetteCourante->afficher(false);
+$recettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
+foreach ($recettesAAfficher as $recetteAAfficher) {
+  $recetteAAfficher->afficher(false);
 }
 ?>
   </div>

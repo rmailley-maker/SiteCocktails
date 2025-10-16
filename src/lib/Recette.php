@@ -26,7 +26,7 @@ class Recette
    * @throws ExceptionRecetteInexistante si l'indice de la recette n'existe
    *                                     pas dans le tableau `$Recettes`
    */
-  public function __construct(int $indice, bool $estRecettePreferee)
+  public function __construct(int $indice, bool $estRecettePreferee = false)
   {
     if ($indice < 0 || $indice > count(Ressource::getRecettes())) {
       throw new ExceptionRecetteInexistante('Cette recette n\'existe pas');
@@ -42,12 +42,22 @@ class Recette
 
   /***
    *
-   * @param array $categoriesSouhaites avec les `string` des noms des ingredients souhaitées.
-   * @return array avec des objets recettes possédant au moins un des ingrédients passé en paramètre ou ayant des
-   * ingrédients dont les super-catégories sont un des ingrédients recherchés.
+   * @param array $categoriesSouhaites avec les `string` des noms des
+   *                                   ingredients souhaités.
+   * @param array $inverserRecherche pour trouver les recettes ne
+   *                                 correspondant pas aux ingrédients
+   *                                 souhaités.
+   * @return array avec des objets recettes possédant au moins un des
+   *               ingrédients passé en paramètre ou ayant des
+   *               ingrédients dont les super-catégories sont un des
+   *               ingrédients recherchés.
    */
-  public static function getRecettesPossedantIngredients(array $categoriesSouhaites): array
+  public static function getRecettesPossedantIngredients(
+    array $categoriesSouhaites,
+    bool $inverserRecherche = false): array
   {
+    // Permet la création dynamique de filles de Recettes.
+    $classe = get_called_class();
     $res = [];
     // On parcourt toutes les recettes.
     foreach (Ressource::getRecettes() as $indice => $recette) {
@@ -56,13 +66,17 @@ class Recette
       $lesIngredients = $recetteCourante->getIndex();
       foreach ($lesIngredients as $ingredientCourant) {
         $ingredientObjet = new Ingredient($ingredientCourant);
-        // Pour chaque ingrédient de chaque recette, on trouve ces super-catégories.
+        // Pour chaque ingrédient de chaque recette, on trouve ces
+        // super-catégories.
         $lesSuperCategories = $ingredientObjet->getToutesSuperCategorie();
-        // Si dans toutes les super-catégories, il y a l'ingrédient recherché on met la recette dans
-        // le tableau 'res'.
+        // Si dans toutes les super-catégories, il y a l'ingrédient recherché
+        // on met la recette dans le tableau 'res'.
         foreach ($categoriesSouhaites as $categorieCouranteSouhaitee) {
-          if (in_array($categorieCouranteSouhaitee, $lesSuperCategories)) {
-            $res[$indice] = $indice;
+          if ((!$inverserRecherche
+              && in_array($categorieCouranteSouhaitee, $lesSuperCategories))
+              || ($inverserRecherche
+              && !in_array($categorieCouranteSouhaitee, $lesSuperCategories))) {
+            $res[$indice] = new $classe($indice, false);
           }
         }
       }
@@ -93,8 +107,11 @@ class Recette
 
   /***
    * permet d'obtenir des informations à propos d'un cocktail.
-   * @param $informationNecessaire string qui permet de spécifier l'information grâce à l'indice dans le tableau.
-   * Par exemple, on peut récupérer les ingrédients à l'indice "index" au deuxième niveau du tableau $Recettes.
+   * @param $informationNecessaire string qui permet de spécifier
+   *                               l'information grâce à l'indice dans le
+   *                               tableau. Par exemple, on peut récupérer
+   *                               les ingrédients à l'indice "index" au
+   *                               deuxième niveau du tableau $Recettes.
    * @return array|mixed qui contient les informations.
    */
   private function getInformations(string $informationNecessaire)
@@ -102,7 +119,8 @@ class Recette
     $information = [];
     foreach (Ressource::getRecettes() as $recette) {
       if ($recette['titre'] == $this->getTitre()) {
-        // Si on veut les ingredients détaillés, on doit retirer les '|' entre chaque ingredient.
+        // Si on veut les ingredients détaillés, on doit retirer les '|'
+        // entre chaque ingredient.
         if ('ingredients' == $informationNecessaire) {
           $information = explode('|', $recette['ingredients']);
         } else {
@@ -145,12 +163,15 @@ class Recette
       <?php echo $this->getTitre(); ?>
       </a>
 <?php } ?>
-       <button title="Informe si cette recette est préférée" value="<?php echo $this->indice; ?>"><?php echo $coeur; ?></button>
-  <?php }
+       <button title="Informe si cette recette est préférée"
+               value="<?php echo $this->indice; ?>">
+<?php echo $coeur; ?></button>
+<?php }
 
   protected function afficherDeLImageALaDivFermante(bool $detaille)
   {
-    // Si on veut l'affichage détaillé, les ingrédients détaillés se récupère à l'indice "ingredients".
+    // Si on veut l'affichage détaillé, les ingrédients détaillés se récupère
+    // à l'indice "ingredients".
     if ($detaille) {
       $ingredients = $this->getInformations('ingredients');
     } else {
@@ -194,12 +215,13 @@ class Recette
   }
 
   /***
-   * @return string du nom de l'image. Si l'image correspondant au cocktail n'existe pas, elle renvoit l'image
-   * par défaut.
+   * @return string du nom de l'image. Si l'image correspondant au cocktail
+   *                n'existe pas, elle renvoit l'image par défaut.
    */
   private function getNomImage(): string
   {
-    // Il faut retirer les accents des noms de cocktails. En effet, les noms des fichiers sont sans accents.
+    // Il faut retirer les accents des noms de cocktails. En effet, les noms
+    // des fichiers sont sans accents.
     $lettresAccents = [
       'à', 'â', 'ä', 'á', 'ã', 'å',
       'î', 'ï', 'ì', 'í',
