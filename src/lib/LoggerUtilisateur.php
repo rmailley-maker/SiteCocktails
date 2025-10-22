@@ -20,7 +20,7 @@ class ExceptionUtilisateur extends Exception\ExceptionCocktail
   }
 }
 
-function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
+function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $sexe, $date_naissance)
 {
   if (0 == strlen($nomUtilisateur)) {
     throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
@@ -36,6 +36,10 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
     throw new ExceptionUtilisateur('Le prénom est dans un format invalide');
   }
 
+  if (!est_sexe_valide($sexe)) {
+    throw new ExceptionUtilisateur('Le sexe "'.$sexe.'" est incorrect');
+  }
+
   $tousLesUtilisateurs = Ressource::getUtilisateurs();
 
   if (isset($tousLesUtilisateurs[$nomUtilisateur])) {
@@ -45,6 +49,7 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
     'mot_de_passe' => password_hash($motDePasse, PASSWORD_DEFAULT),
     'nom' => $nom,
     'prenom' => $prenom,
+    'sexe' => $sexe,
     'date_naissance' => $date_naissance,
   ];
 
@@ -57,8 +62,6 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
 
 function connecter($nomUtilisateur, $motDePasse)
 {
-  global $utilisateur;
-
   if (0 == strlen($nomUtilisateur)) {
     throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
   }
@@ -76,7 +79,7 @@ function connecter($nomUtilisateur, $motDePasse)
   $_SESSION['mot_de_passe'] = $motDePasse;
 }
 
-function modifierProfil($nom, $prenom, $date_naissance)
+function modifierProfil($nom, $prenom, $sexe, $date_naissance)
 {
   $tousLesUtilisateurs = Ressource::getUtilisateurs();
 
@@ -93,6 +96,7 @@ function modifierProfil($nom, $prenom, $date_naissance)
 
   $tousLesUtilisateurs[$_SESSION['login']]['nom'] = $nom;
   $tousLesUtilisateurs[$_SESSION['login']]['prenom'] = $prenom;
+  $tousLesUtilisateurs[$_SESSION['login']]['sexe'] = $sexe;
   $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'] = $date_naissance;
 
   $ecriture_reussie = Ressource::setUtilisateurs($tousLesUtilisateurs);
@@ -138,4 +142,9 @@ function est_date_naissance_valide($date_naissance): bool
   $differenceEnAnnee = $aujourdhui->diff(new \DateTime($date_naissance))->y;
 
   return $differenceEnAnnee >= 18;
+}
+
+function est_sexe_valide($sexe): bool
+{
+  return 'f' == strtolower($sexe) || 'h' == strtolower($sexe);
 }

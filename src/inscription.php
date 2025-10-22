@@ -19,6 +19,7 @@ if (isset($_POST['inscrire'])) {
       $_POST['inscription_mot_de_passe'],
       $_POST['inscription_nom'],
       $_POST['inscription_prenom'],
+      $_POST['inscription_sexe'],
       $_POST['inscription_date_naissance']
     );
     Cocktail\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
@@ -38,6 +39,7 @@ if (isset($_POST['inscrire'])) {
     Cocktail\modifierProfil(
       $_POST['inscription_nom'],
       $_POST['inscription_prenom'],
+      $_POST['inscription_sexe'],
       $_POST['inscription_date_naissance']
     );
     $tousLesUtilisateurs = Ressource::getUtilisateurs();
@@ -80,6 +82,23 @@ if (isset($_POST['inscrire'])) {
                    value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['prenom'])) {
                      echo $tousLesUtilisateurs[$_SESSION['login']]['prenom'];
                    } ?>"/> <br />
+
+            <label>Sexe&nbsp;:</label>
+
+            <label for="sexe_homme">Homme&nbsp;:</label>
+            <input type="radio" value="h" name="inscription_sexe" id="sexe_homme" <?php if (isset($_SESSION['login'])
+                    && isset($tousLesUtilisateurs[$_SESSION['login']]['date_naissance'])
+                    && 'h' == $tousLesUtilisateurs[$_SESSION['login']]['sexe']) {
+              echo 'checked';
+            } ?>/>
+
+            <label for="sexe_femme">Femme&nbsp;:</label>
+            <input type="radio" value="f" name="inscription_sexe" id="sexe_femme" <?php if (isset($_SESSION['login'])
+                    && isset($tousLesUtilisateurs[$_SESSION['login']]['date_naissance'])
+                    && 'f' == $tousLesUtilisateurs[$_SESSION['login']]['sexe']) {
+              echo 'checked';
+            } ?> />
+            <br />
 
             <label for="date_naissance">Date de naissance&nbsp;:</label>
             <input type="date" id="date_naissance" name="inscription_date_naissance"
