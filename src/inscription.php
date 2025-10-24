@@ -1,54 +1,3 @@
-<?php
-
-use Cocktail\Ressource;
-
-require_once __DIR__.'/lib/Cocktail.php';
-
-$reponseRenvoyee = '';
-
-$nomEnregistree = '';
-$prenomEnregistree = '';
-$dateEnregistree = '';
-
-$tousLesUtilisateurs = Ressource::getUtilisateurs();
-
-if (isset($_POST['inscrire'])) {
-  try {
-    Cocktail\inscrire(
-      $_POST['inscription_login'],
-      $_POST['inscription_mot_de_passe'],
-      $_POST['inscription_nom'],
-      $_POST['inscription_prenom'],
-      $_POST['inscription_sexe'],
-      $_POST['inscription_date_naissance']
-    );
-    Cocktail\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
-
-    /* On fait cette instruction car on a inscription.php et zone_utilisateur.php qui essayent en même temps
-        d'accéder à la variable de session login. Il se peut que zone_utilisateur.php s'exécute avant
-        inscription.php et donc qu'il accède à la variable avant qu'elle ne soit mis à jour ici,
-        ce qui fait que l'utilisateur sera connecté, mais ne le verra pas, et devra rafraichir la page
-        pour que ça se mette à jour. On fait donc le rafraichissement ici.
-    */
-    header('Location: index.php');
-  } catch (Exception $e) {
-    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
-  }
-} elseif (isset($_POST['profil'])) {
-  try {
-    Cocktail\modifierProfil(
-      $_POST['inscription_nom'],
-      $_POST['inscription_prenom'],
-      $_POST['inscription_sexe'],
-      $_POST['inscription_date_naissance']
-    );
-    $tousLesUtilisateurs = Ressource::getUtilisateurs();
-    $reponseRenvoyee = 'Le profil a bien été modifié';
-  } catch (Exception $e) {
-    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
-  }
-}
-?>
 <div class="inscription">
     <h1><?php
             if (isset($_GET['profil'])) {
@@ -122,5 +71,4 @@ if (isset($_POST['inscrire'])) {
 ?>" />
         </fieldset>
     </form>
-    <p><?php echo $reponseRenvoyee; ?></p>
 </div>

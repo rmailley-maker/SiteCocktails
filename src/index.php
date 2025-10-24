@@ -3,6 +3,50 @@ require_once __DIR__.'/lib/Cocktail.php';
 
 Cocktail\initialiserEnvironnement();
 session_start();
+
+if (isset($_GET['recherche'])) {
+  $champDeRecherche = $_GET['recherche'];
+} else {
+  $champDeRecherche = '';
+}
+
+use Cocktail\Ressource;
+
+require_once __DIR__.'/lib/Cocktail.php';
+
+$reponseRenvoyee = '';
+
+$tousLesUtilisateurs = Ressource::getUtilisateurs();
+
+if (isset($_POST['inscrire'])) {
+  try {
+    Cocktail\inscrire(
+      $_POST['inscription_login'],
+      $_POST['inscription_mot_de_passe'],
+      $_POST['inscription_nom'],
+      $_POST['inscription_prenom'],
+      $_POST['inscription_sexe'],
+      $_POST['inscription_date_naissance']
+    );
+    Cocktail\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
+  } catch (Exception $e) {
+    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
+  }
+} elseif (isset($_POST['profil'])) {
+  try {
+    Cocktail\modifierProfil(
+      $_POST['inscription_nom'],
+      $_POST['inscription_prenom'],
+      $_POST['inscription_sexe'],
+      $_POST['inscription_date_naissance']
+    );
+    $tousLesUtilisateurs = Ressource::getUtilisateurs();
+    $reponseRenvoyee = 'Le profil a bien été modifié';
+  } catch (Exception $e) {
+    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
+  }
+}
+
 ?>
 <!DOCTYPE html>
 <html>
