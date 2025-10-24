@@ -146,5 +146,5 @@ function est_date_naissance_valide($date_naissance): bool
 
 function est_sexe_valide($sexe): bool
 {
-  return 'f' == strtolower($sexe) || 'h' == strtolower($sexe);
+  return 0 == strlen($sexe) || 'f' == strtolower($sexe) || 'h' == strtolower($sexe);
 }
