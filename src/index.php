@@ -16,28 +16,25 @@ if (isset($_GET['recherche'])) {
       } ?></title>
       <meta charset="utf-8"/>
       <link rel="stylesheet" href="style.css" type="text/css" media="screen"/>
-      <script>
-          //Cet évènement sur DOMContentLoaded est obligatoire pour
-          //associer l'évènement sur les boutons car sinon les boutons
-          // sont inconnus. En effet, les boutons sont du code généré avec PHP.
-          document.addEventListener("DOMContentLoaded", function() {
-              const coeurVide = "♡";
-              const coeurPlein = "❤️";
-              const lesBoutons = document.querySelectorAll("button");
-              lesBoutons.forEach(bouton => bouton.addEventListener("click", clicRecettePreferee));
-
-              function clicRecettePreferee() {
-                  if (this.textContent === coeurPlein) {
-                      this.textContent = coeurVide;
-                  } else {
-                      this.textContent = coeurPlein;
-                  }
-                  //TODO : synchronisation avec PHP grâce au fetch
-              }
-          });
-      </script>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
   </head>
   <body>
+    <script>
+        //Cet évènement sur DOMContentLoaded est obligatoire pour
+        //associer l'évènement sur les boutons car sinon les boutons
+        // sont inconnus. En effet, les boutons sont du code généré avec PHP.
+        $(document).ready(function() {
+            const coeurVide = "♡";
+            const coeurPlein = "❤️";
+            $('button').click(function() {
+                console.log($(this).text());
+                if($(this).text() === coeurPlein)
+                    $(this).text(coeurVide);
+                else
+                    $(this).text(coeurPlein);
+            });
+        });
+    </script>
     <header>
       <nav>
         <ul>
