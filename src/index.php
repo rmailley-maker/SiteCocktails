@@ -45,6 +45,14 @@ if (isset($_POST['inscrire'])) {
   } catch (Exception $e) {
     $reponseRenvoyee = 'Erreur : '.$e->getMessage();
   }
+} elseif (isset($_POST['connecter'])) {
+  try {
+    Cocktail\connecter($_POST['connexion_login'], $_POST['connexion_mot_de_passe']);
+  } catch (Cocktail\ExceptionUtilisateur $e) {
+  }
+} elseif (isset($_GET['deconnecter'])) {
+  Cocktail\deconnecter();
+  header('Location: index.php');
 }
 
 ?>
