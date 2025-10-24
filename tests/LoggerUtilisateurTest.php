@@ -7,6 +7,7 @@ use PHPUnit\Framework\TestCase;
 use function Cocktail\est_date_naissance_valide as date_naissance_valide;
 use function Cocktail\est_nom_ou_prenom_valide as nom_prenom_valide;
 use function Cocktail\est_nom_utilisateur_valide as login_valide;
+use function Cocktail\est_sexe_valide as sexe_valide;
 
 final class LoggerUtilisateurTest extends TestCase
 {
@@ -139,5 +140,25 @@ final class LoggerUtilisateurTest extends TestCase
   public function testDateNaissanceAnterieurA18Ans()
   {
     $this->assertTrue(date_naissance_valide('2005-06-30'));
+  }
+
+  public function testSexeValideSiVide()
+  {
+    $this->assertTrue(sexe_valide(''));
+  }
+
+  public function testSexeInvalideSiNiFNiH()
+  {
+    $this->assertFalse(sexe_valide('a'));
+  }
+
+  public function testSexeValideSiH() {
+      $this->assertTrue(sexe_valide('h'));
+      $this->assertTrue(sexe_valide('H'));
+  }
+
+  public function testSexeValideSiF() {
+      $this->assertTrue(sexe_valide('f'));
+      $this->assertTrue(sexe_valide('F'));
   }
 }
