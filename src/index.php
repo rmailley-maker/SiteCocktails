@@ -24,7 +24,7 @@ if (isset($_POST['inscrire'])) {
       $_POST['inscription_sexe'],
       $_POST['inscription_date_naissance']
     );
-    Cocktail\connecter($_POST['inscription_login'], $_POST['inscription_mot_de_passe']);
+    $_SESSION['login'] = $_POST['inscription_login'];
   } catch (Exception $e) {
     $reponseRenvoyee = 'Erreur : '.$e->getMessage();
   }
