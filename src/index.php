@@ -1,10 +1,5 @@
 <?php
 session_start();
-if (isset($_GET['recherche'])) {
-  $champDeRecherche = $_GET['recherche'];
-} else {
-  $champDeRecherche = '';
-}
 ?>
 <!DOCTYPE html>
 <html>
