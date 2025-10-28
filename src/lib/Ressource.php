@@ -13,6 +13,8 @@ define('RECETTES', $Recettes);
 
 class Ressource
 {
+  public const FICHIER_UTILISATEURS = __DIR__.'/../Utilisateurs.inc.php';
+
   public static function getHierarchie()
   {
     return HIERARCHIE;
@@ -25,15 +27,19 @@ class Ressource
 
   public static function getUtilisateurs()
   {
-    global $tousLesUtilisateurs;
-    if (!file_exists(__DIR__.'/../Utilisateur.inc.php')) {
-      file_put_contents(__DIR__.'/../Utilisateur.inc.php', '<?php $tousLesUtilisateurs= array();?>');
+    if (!file_exists(self::FICHIER_UTILISATEURS)) {
+      file_put_contents(self::FICHIER_UTILISATEURS, '<?php return [];?>');
 
       return [];
     } else {
-      require __DIR__.'/../Utilisateur.inc.php';
-
-      return $tousLesUtilisateurs;
+      return require self::FICHIER_UTILISATEURS;
     }
+  }
+
+  public static function setUtilisateurs($tousLesUtilisateurs)
+  {
+    return file_put_contents(
+      self::FICHIER_UTILISATEURS,
+      '<?php return '.var_export($tousLesUtilisateurs, true).';?>');
   }
 }

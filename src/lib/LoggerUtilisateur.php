@@ -48,12 +48,9 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $date_naissance)
     'date_naissance' => $date_naissance,
   ];
 
-  $ecriture_reussi = file_put_contents(__DIR__.'/../Utilisateur.inc.php',
-    '<?php $tousLesUtilisateurs='.
-    var_export($tousLesUtilisateurs, true).
-    ';?>');
+  $ecriture_reussie = Ressource::setUtilisateurs($tousLesUtilisateurs);
 
-  if (!$ecriture_reussi) {
+  if (!$ecriture_reussie) {
     throw new ExceptionUtilisateur("erreur d'écriture");
   }
 }
@@ -98,12 +95,9 @@ function modifierProfil($nom, $prenom, $date_naissance)
   $tousLesUtilisateurs[$_SESSION['login']]['prenom'] = $prenom;
   $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'] = $date_naissance;
 
-  $ecriture_reussi = file_put_contents(__DIR__.'/../Utilisateur.inc.php',
-    '<?php $tousLesUtilisateurs='.
-    var_export($tousLesUtilisateurs, true).
-    ';?>');
+  $ecriture_reussie = Ressource::setUtilisateurs($tousLesUtilisateurs);
 
-  if (!$ecriture_reussi) {
+  if (!$ecriture_reussie) {
     throw new ExceptionUtilisateur("erreur d'écriture");
   }
 }
