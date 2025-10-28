@@ -11,7 +11,7 @@ session_start();
       } ?></title>
       <meta charset="utf-8"/>
       <link rel="stylesheet" href="style.css" type="text/css" media="screen"/>
-      <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+      <script src="./js/jquery-3.7.1.min.js"></script>
   </head>
   <body>
     <script>
