@@ -10,7 +10,7 @@ session_start();
         echo 'Cocktails';
       } ?></title>
       <meta charset="utf-8"/>
-      <link rel="stylesheet" href="style.css" type="text/css" media="screen"/>
+      <link rel="stylesheet" href="./css/style.css" type="text/css" media="screen"/>
       <script src="./js/jquery-3.7.1.min.js"></script>
   </head>
   <body>
