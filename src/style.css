@@ -1,17 +1,28 @@
 * {
     font-family: Arial;
-    font-size: 15px;
+    font-size: 1em;
 }
 
 h1 {
-    font-size: 45px;
+    font-size: 3em;
+    margin: 0;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2em;
+}
+
+h3 {
+    font-size: 1.7em;
 }
 
 .accueil, .inscription {
-    display: inline-block;
-    justify-content: center;
-    align-items: center;
     text-align: center;
+}
+
+.accueil h1 {
+    font-size: 4em;
 }
 
 footer {
