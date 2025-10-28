@@ -16,6 +16,7 @@ if (isset($_GET['recette'])) {
     $recette = new Recette($_GET['recette'], $estPrefere);
     ?>
     <article>
+      <h1>Affichage détaillé de recette</h1>
 <?php $recette->afficher(true); ?>
     </article>
 <?php } catch (Cocktail\ExceptionRecetteInexistante $e) {
@@ -75,6 +76,7 @@ try {
   </ul>
 </nav>
 <article>
+  <h1>Affichage de catégorie</h1>
   <div id="grille-recettes">
 <?php
   $recettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
