@@ -39,7 +39,9 @@ session_start();
             <label for="recherche">Recherche&nbsp;:</label>
             <form action="#" method="GET">
               <input type="text" name="recherche" id="recherche"
-                     value="<?php echo htmlspecialchars($champDeRecherche); ?>" />
+                     value="<?php if (isset($_GET['recherche'])) {
+                       echo htmlspecialchars($_GET['recherche']);
+                     } ?>" />
               <input type='hidden' name='page' value='recherche' />
               <input type="submit" value="Rechercher" />
             </form>
