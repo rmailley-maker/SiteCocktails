@@ -76,7 +76,7 @@ try {
   </ul>
 </nav>
 <article>
-  <h1>Affichage de catégorie</h1>
+  <h1>Liste des cocktails</h1>
   <div id="grille-recettes">
 <?php
   $recettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
