@@ -22,11 +22,16 @@ session_start();
             const coeurVide = "♡";
             const coeurPlein = "❤️";
             $('button').click(function() {
-                console.log($(this).text());
-                if($(this).text() === coeurPlein)
+                const indice = $(this).val();
+                if($(this).text() === coeurPlein) {
+                    console.log("plein");
                     $(this).text(coeurVide);
-                else
+                } else {
+                    console.log("vide");
                     $(this).text(coeurPlein);
+                }
+
+                $.get("index.php", {page : "recettesPreferees", indice: indice});
             });
         });
     </script>

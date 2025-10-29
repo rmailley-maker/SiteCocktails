@@ -159,13 +159,12 @@ class Recette
     if ($detaille) { ?>
       <h2><?php echo $this->getTitre(); ?></h2>
       <?php } else { ?>
-      <a href="?page=navigation&recette=<?php echo $this->indice; ?>">
+      <a href="?page=navigation&recette=<?php echo $this->indice; ?>&prefere=<?php echo $this->estRecettePreferee; ?>">
       <?php echo $this->getTitre(); ?>
       </a>
 <?php } ?>
        <button title="Informe si cette recette est préférée"
-               value="<?php echo $this->indice; ?>">
-<?php echo $coeur; ?></button>
+               value="<?php echo $this->indice; ?>"><?php echo $coeur; ?></button>
 <?php }
 
   protected function afficherDeLImageALaDivFermante(bool $detaille)
@@ -245,6 +244,11 @@ class Recette
     } else {
       return $nomFichierProbable;
     }
+  }
+
+  public function estRecettePreferee(bool $pref)
+  {
+    $this->estRecettePreferee = $pref;
   }
 }
 

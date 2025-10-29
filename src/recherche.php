@@ -58,6 +58,11 @@ if (!isset($_GET['recherche'])) {
   }
   usort($recettesRecherchees, 'Cocktail\RecetteCorrespondante::compare');
   foreach ($recettesRecherchees as $recette) {
+    // Si l'indice de la recette se trouve dans le tableau des recettes préférées, on doit avoir le bouton coeur plein.
+    // Ainsi, on met le booléen 'estRecettePreferee' à true, pour obtenir un affichage en conséquence.
+    if (isset($_SESSION['recettesPreferees'][$recette->getIndice()])) {
+      $recette->estRecettePreferee(true);
+    }
     $recette->afficher(false);
   } ?>
       </div>

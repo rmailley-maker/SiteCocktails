@@ -81,6 +81,11 @@ try {
 <?php
   $recettesAAfficher = Recette::getRecettesPossedantIngredients([$categorieCourante]);
   foreach ($recettesAAfficher as $recetteAAfficher) {
+    // Si l'indice de la recette se trouve dans le tableau des recettes préférées, on doit avoir le bouton coeur plein.
+    // Ainsi, on met le booléen 'estRecettePreferee' à true, pour obtenir un affichage en conséquence.
+    if (isset($_SESSION['recettesPreferees'][$recetteAAfficher->getIndice()])) {
+      $recetteAAfficher->estRecettePreferee(true);
+    }
     $recetteAAfficher->afficher(false);
   }
   ?>
