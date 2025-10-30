@@ -4,7 +4,7 @@
 // d'ingrédients en données structurées.
 //
 // Le code est arrangé comme un simple analyseur lexical (lexer) et
-// syntaxique (parser): les fonctions préfixées [initiale*] sont
+// syntaxique (parser): les méthodes préfixées [initiale*] sont
 // utilisées par le lexer pour identifier les caractères un à un alors que
 // celles préfixées [cherche*] permettent l'avancée jusqu'au prochain
 // jeton (token). Les fonctions préfixées [extraire*] sont quant à elles
@@ -30,7 +30,7 @@ class ExceptionRechercheCitationNonTerminee extends Exception\ExceptionCocktail
   }
 }
 
-// Classe représentant des critères de recherche basés sur des ingrédients et
+// Classe représentant des critères de recherche basés sur des ingrédients
 // indiqués par une chaîne de caractères.
 //
 // Attention: l'instanciation de cette classe peut lancer des exceptions.
@@ -87,34 +87,41 @@ class Recherche
     }
   }
 
+  // Retourne une liste d'[Ingredient] désirés dans la recherche.
   public function getIngredientsDesires()
   {
     return $this->ingredientsDesires;
   }
 
+  // Retourne une liste d'[Ingredient] à proscrire de la recherche.
   public function getIngredientsProscrits()
   {
     return $this->ingredientsProscrits;
   }
 
+  // Retourne une liste de [string] des noms d'ingrédients non reconnus
+  // (construire un [Ingredient] avec un de ces noms lêverait une exception).
   public function getChainesNonReconnues()
   {
     return $this->chainesNonReconnues;
   }
 
+  // Retourne le nombre total d'ingrédients reconnus dans la recherche
+  // (désirés et proscrits).
   public function getNombreIngredients()
   {
     return count($this->ingredientsDesires) + count($this->ingredientsProscrits);
   }
 
   // Retourne la valeur de la fonction [$predicat] appliquée à la lettre
-  // initiale de [$chaine] ou [false] si la chaîne est vide.
+  // initiale de [$this->recherche] ou [false] si la chaîne est vide.
   private function initialeEst($predicat)
   {
     return 0 === strlen($this->recherche) ? false : $predicat($this->recherche[0]);
   }
 
-  // Retourne [true] si l'initiale de [$chaine] est un blanc, [false] sinon.
+  // Retourne [true] si l'initiale de [$this->recherche] est un blanc,
+  // [false] sinon.
   private function initialeEstUnBlanc()
   {
     return $this->initialeEst(function ($c) {
@@ -122,8 +129,8 @@ class Recherche
     });
   }
 
-  // Retourne [true] si l'initiale de [$chaine] est un caractère de début ou
-  // de fin de citation d'un critère de recherche, [false] sinon.
+  // Retourne [true] si l'initiale de [$this->recherche] est un caractère de
+  // début ou de fin de citation d'un critère de recherche, [false] sinon.
   private function initialeEstCitation()
   {
     return $this->initialeEst(function ($c) {
@@ -131,18 +138,19 @@ class Recherche
     });
   }
 
-  // Consomme l'initiale de [$chaine] ou ne fait rien si la chaîne est vide.
+  // Consomme l'initiale de [$this->recherche] ou ne fait rien si la chaîne
+  // est vide.
   //
-  // Attention: cette fonction effectue une mutation de [$chaine].
+  // Attention: cette méthode effectue une mutation de [$this->recherche].
   private function chercheProchainCaractere()
   {
     $this->recherche = substr($this->recherche, 1);
   }
 
-  // Consomme récursivement les initiales de [$chaine] jusqu'à trouver un
-  // caractère non blanc ou être arrivé en fin de chaîne.
+  // Consomme récursivement les initiales de [$this->recherche] jusqu'à trouver
+  // un caractère non blanc ou être arrivé en fin de chaîne.
   //
-  // Attention: cette fonction effectue une mutation de [$chaine].
+  // Attention: cette méthode effectue une mutation de [$this->recherche].
   private function chercheProchainNonBlanc()
   {
     while ($this->initialeEstUnBlanc()) {
@@ -150,11 +158,12 @@ class Recherche
     }
   }
 
-  // Consomme [$chaine] caractère par caractère pour en extraire une
+  // Consomme [$this->recherche] caractère par caractère pour en extraire une
   // sous-chaîne tant que [$predicat] appliqué à la chaine évalue à [false],
-  // puis applique [$postCondition] à [$chaine] si [$postCondition !== null].
+  // puis applique [$postCondition] à [$this->recherche] si
+  // [$postCondition !== null].
   //
-  // Attention: cette fonction effectue une mutation de [$chaine].
+  // Attention: cette fonction effectue une mutation de [$this->recherche].
   // Attention: cette fonction peut lancer des exceptions si [$predicat]
   //            ou [$postCondition] en lève.
   private function extraireChaineJusqua($predicat, $postCondition = null)
@@ -171,21 +180,23 @@ class Recherche
     return $chaineExtraite;
   }
 
-  // Consomme [$chaine] pour en extraire un nom d'ingrédient simple, non cité.
+  // Consomme [$this->recherche] pour en extraire un nom d'ingrédient simple
+  // (non cité) et retourne un [Ingredient] à partir de ce nom.
   //
   // Cette fonction lit un nom d'ingrédient jusqu'à la fin de chaîne ou jusqu'à
   // la lecture d'un blanc terminant le nom de l'ingrédient.
   //
-  // Attention: cette fonction effectue une mutation de [$chaine].
+  // Attention: cette fonction effectue une mutation de [$this->recherche].
   // Attention: cette fonction lance une exception
-  //            ExceptionIngredientNonReconnu en cas d'extraction de nom
+  //            [ExceptionIngredientNonReconnu] en cas d'extraction de nom
   //            d'ingrédient non reconnus.
   private function extraireIngredientSansCitation()
   {
     return new Ingredient($this->extraireChaineJusqua('initialeEstUnBlanc'));
   }
 
-  // Consomme [$chaine] pour en extraire un nom d'ingrédient cité.
+  // Consomme [$this->recherche] pour en extraire un nom d'ingrédient cité et
+  // retourne un [Ingredient] à partir de ce nom.
   //
   // Cette fonction lit un nom d'ingrédient jusqu'à la fin de chaîne ou jusqu'à
   // la lecture d'un caractère de fin de citation.
@@ -194,9 +205,9 @@ class Recherche
   // citation, une exception de type [ExceptionRechercheCitationNonTerminee]
   // est levée.
   //
-  // Attention: cette fonction effectue une mutation de [$chaine].
+  // Attention: cette fonction effectue une mutation de [$this->recherche].
   // Attention: cette fonction lance une exception
-  //            ExceptionIngredientNonReconnu en cas d'extraction de nom
+  //            [ExceptionIngredientNonReconnu] en cas d'extraction de nom
   //            d'ingrédient non reconnus.
   private function extraireIngredientAvecCitation()
   {

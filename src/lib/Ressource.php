@@ -11,20 +11,25 @@ require __DIR__.'/../resources/Donnees.inc.php';
 define('HIERARCHIE', $Hierarchie);
 define('RECETTES', $Recettes);
 
+// Classe permettant un accès à des des valeurs accessibles par le biais de
+// différentes ressources externes (typiquement, des fichiers '.inc.php').
 class Ressource
 {
   public const FICHIER_UTILISATEURS = __DIR__.'/../Utilisateurs.inc.php';
 
+  // Retourne la hiérarchie des Aliments du site.
   public static function getHierarchie()
   {
     return HIERARCHIE;
   }
 
+  // Retourne l'ensemble des recettes du site.
   public static function getRecettes()
   {
     return RECETTES;
   }
 
+  // Retourne l'ensemble des utilisateurs inscrits au site.
   public static function getUtilisateurs()
   {
     if (!file_exists(self::FICHIER_UTILISATEURS)) {
@@ -36,6 +41,7 @@ class Ressource
     }
   }
 
+  // Met à jour l'ensemble des utilisateurs isncrits au site.
   public static function setUtilisateurs($tousLesUtilisateurs)
   {
     return file_put_contents(
