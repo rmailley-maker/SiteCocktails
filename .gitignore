@@ -2,3 +2,6 @@
 /.idea/
 /.php-cs-fixer.cache
 /src/Utilisateurs.inc.php
+/src/Environnement.inc.php
+/sitecocktails_dev.log
+/sitecocktails_prod.log

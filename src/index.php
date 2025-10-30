@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__.'/lib/Cocktail.php';
+
+Cocktail\initialiserEnvironnement();
 session_start();
 ?>
 <!DOCTYPE html>

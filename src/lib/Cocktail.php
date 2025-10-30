@@ -6,6 +6,7 @@
 
 namespace Cocktail;
 
+require_once __DIR__.'/Environnement.php';
 require_once __DIR__.'/Ressource.php';
 require_once __DIR__.'/Exception.php';
 require_once __DIR__.'/Ingredient.php';

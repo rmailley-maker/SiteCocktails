@@ -1,4 +1,3 @@
-
 all: fix test
 
 fix:
@@ -15,6 +14,15 @@ apt-install-system-php:
 
 composer-install-dev-deps:
 	composer install
+
+# Force une configuration d'environnement de développement dans PHP.
+set-php-dev-env:
+	echo '<?php return "dev";' > src/Environnement.inc.php
+
+# Désactive l'initialisation d'un environnement; utilise la préconfiguration
+# de PHP.
+set-php-no-env:
+	echo '<?php return "no";' > src/Environnement.inc.php
 
 # Configuration de l'environnement de développement du projet pour un système
 # déjà configuré avec un serveur PHP et un exécutable composer.
