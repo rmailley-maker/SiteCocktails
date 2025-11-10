@@ -15,14 +15,18 @@
             <input type="text" id="inscription_login" name="inscription_login" required
             <?php if (isset($_GET['profil'])) {
               echo 'disabled';
-            } ?>/> <br />
+            } ?> value = "<?php if (isset($_SESSION['login'])) {
+              echo $_SESSION['login'];
+            }?>"/> <br />
 
             <label for="login_mot_de_passe">Mot de passe&nbsp;: </label>
             <input type="password" id="login_mot_de_passe" name="inscription_mot_de_passe"
             <?php if (isset($_GET['profil'])) {
               echo 'disabled';
             } ?>/> <br />
-
+            <!--Contrairement au login, on ne peut pas remettre le mot de passe dans le champ lors de la consultation
+                du profil car le hashage se fait à sens unique : impossible de reconstituer le mot d'origine à partir
+                de sa version hashée-->
             <label for="nom">Nom de famille&nbsp;:</label>
             <input type="text" id="nom" name="inscription_nom"
                    value="<?php if (isset($_SESSION['login']) && isset($_SESSION['nom'])) {
