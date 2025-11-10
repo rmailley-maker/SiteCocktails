@@ -11,7 +11,7 @@
       echo 'hidden';
     }?> >
         <fieldset title="Inscription" >
-            <label for="inscription_login">Login(obligatoire)&nbsp;: </label>
+            <label for="inscription_login">Login (obligatoire)&nbsp;: </label>
             <input type="text" id="inscription_login" name="inscription_login" required
             <?php if (isset($_GET['profil'])) {
               echo 'disabled';
@@ -19,8 +19,8 @@
               echo $_SESSION['login'];
             }?>"/> <br />
 
-            <label for="login_mot_de_passe">Mot de passe&nbsp;: </label>
-            <input type="password" id="login_mot_de_passe" name="inscription_mot_de_passe"
+            <label for="login_mot_de_passe">Mot de passe&nbsp;(obligatoire): </label>
+            <input type="password" id="login_mot_de_passe" name="inscription_mot_de_passe" required
             <?php if (isset($_GET['profil'])) {
               echo 'disabled';
             } ?>/> <br />
@@ -80,6 +80,6 @@
     </form>
 
     <?php if ($estSurInscriptionEtDejaInscrit) {
-      echo '<p>Vous êtes d&eacute;j&agrave; inscrit</p>';
+      echo '<p>Vous êtes connecté</p>';
     } ?>
 </div>
