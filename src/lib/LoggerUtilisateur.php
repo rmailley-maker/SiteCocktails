@@ -58,6 +58,12 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $sexe, $date_nais
   if (!$ecriture_reussie) {
     throw new ExceptionUtilisateur("erreur d'écriture");
   }
+
+  $_SESSION['login'] = $nomUtilisateur;
+  $_SESSION['nom'] = $nom;
+  $_SESSION['prenom'] = $prenom;
+  $_SESSION['sexe'] = $sexe;
+  $_SESSION['date_naissance'] = $date_naissance;
 }
 
 function connecter($nomUtilisateur, $motDePasse)
@@ -76,7 +82,10 @@ function connecter($nomUtilisateur, $motDePasse)
   }
 
   $_SESSION['login'] = $nomUtilisateur;
-  $_SESSION['mot_de_passe'] = $motDePasse;
+  $_SESSION['nom'] = $tousLesUtilisateurs[$nomUtilisateur]['nom'];
+  $_SESSION['prenom'] = $tousLesUtilisateurs[$nomUtilisateur]['prenom'];
+  $_SESSION['sexe'] = $tousLesUtilisateurs[$nomUtilisateur]['sexe'];
+  $_SESSION['date_naissance'] = $tousLesUtilisateurs[$nomUtilisateur]['date_naissance'];
 }
 
 function modifierProfil($nom, $prenom, $sexe, $date_naissance)
