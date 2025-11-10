@@ -5,8 +5,11 @@
             } else {
               echo 'Inscription';
             }
-?></h1>
-    <form method="post">
+    $estSurInscriptionEtDejaInscrit = isset($_SESSION['login']) && !isset($_GET['profil']);
+    ?></h1>
+    <form method="post" <?php if ($estSurInscriptionEtDejaInscrit) {
+      echo 'hidden';
+    }?> >
         <fieldset title="Inscription" >
             <label for="inscription_login">Login(obligatoire)&nbsp;: </label>
             <input type="text" id="inscription_login" name="inscription_login" required
@@ -68,7 +71,11 @@
             } else {
               echo "M'inscrire";
             }
-?>" />
+    ?>" />
         </fieldset>
     </form>
+
+    <?php if ($estSurInscriptionEtDejaInscrit) {
+      echo '<p>Vous êtes d&eacute;j&agrave; inscrit</p>';
+    } ?>
 </div>
