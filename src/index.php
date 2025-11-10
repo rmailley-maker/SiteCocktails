@@ -21,12 +21,12 @@ $tousLesUtilisateurs = Ressource::getUtilisateurs();
 if (isset($_POST['inscrire'])) {
   try {
     Cocktail\inscrire(
-      $_POST['inscription_login'],
-      $_POST['inscription_mot_de_passe'],
-      $_POST['inscription_nom'],
-      $_POST['inscription_prenom'],
-      $_POST['inscription_sexe'],
-      $_POST['inscription_date_naissance']
+      $_POST['inscription_login'] ?? '',
+      $_POST['inscription_mot_de_passe'] ?? '',
+      $_POST['inscription_nom'] ?? '',
+      $_POST['inscription_prenom'] ?? '',
+      $_POST['inscription_sexe'] ?? '',
+      $_POST['inscription_date_naissance'] ?? ''
     );
     $_SESSION['login'] = $_POST['inscription_login'];
   } catch (Exception $e) {
@@ -35,10 +35,10 @@ if (isset($_POST['inscrire'])) {
 } elseif (isset($_POST['profil'])) {
   try {
     Cocktail\modifierProfil(
-      $_POST['inscription_nom'],
-      $_POST['inscription_prenom'],
-      $_POST['inscription_sexe'],
-      $_POST['inscription_date_naissance']
+      $_POST['inscription_nom'] ?? '',
+      $_POST['inscription_prenom'] ?? '',
+      $_POST['inscription_sexe'] ?? '',
+      $_POST['inscription_date_naissance'] ?? ''
     );
     $tousLesUtilisateurs = Ressource::getUtilisateurs();
     $reponseRenvoyee = 'Le profil a bien été modifié';
@@ -47,7 +47,7 @@ if (isset($_POST['inscrire'])) {
   }
 } elseif (isset($_POST['connecter'])) {
   try {
-    Cocktail\connecter($_POST['connexion_login'], $_POST['connexion_mot_de_passe']);
+    Cocktail\connecter($_POST['connexion_login'] ?? '', $_POST['connexion_mot_de_passe'] ?? '');
   } catch (Cocktail\ExceptionUtilisateur $e) {
   }
 } elseif (isset($_GET['deconnecter'])) {
