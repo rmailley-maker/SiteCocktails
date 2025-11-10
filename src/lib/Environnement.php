@@ -32,6 +32,8 @@ function initialiserEnvironnement()
     } elseif ('no' === $environnement) {
       return;
     }
+  } else {
+    $environnement = 'dev';
   }
   // La doc n'est pas claire sur les comportements qui retournent des exceptions
   // et ceux qui sont des erreurs. Il semble que les erreurs sont un artefact
