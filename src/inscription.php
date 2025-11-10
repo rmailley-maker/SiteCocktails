@@ -25,37 +25,37 @@
 
             <label for="nom">Nom de famille&nbsp;:</label>
             <input type="text" id="nom" name="inscription_nom"
-                   value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['nom'])) {
-                     echo $tousLesUtilisateurs[$_SESSION['login']]['nom'];
+                   value="<?php if (isset($_SESSION['login']) && isset($_SESSION['nom'])) {
+                     echo $_SESSION['nom'];
                    } ?>" /> <br />
 
             <label for="prenom">Prénom&nbsp;: </label>
             <input type="text" id="prenom" name="inscription_prenom"
-                   value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['prenom'])) {
-                     echo $tousLesUtilisateurs[$_SESSION['login']]['prenom'];
+                   value="<?php if (isset($_SESSION['login']) && isset($_SESSION['prenom'])) {
+                     echo $_SESSION['prenom'];
                    } ?>"/> <br />
 
             <label>Sexe&nbsp;:</label>
 
             <label for="sexe_homme">Homme&nbsp;:</label>
             <input type="radio" value="h" name="inscription_sexe" id="sexe_homme" <?php if (isset($_SESSION['login'])
-                    && isset($tousLesUtilisateurs[$_SESSION['login']]['date_naissance'])
-                    && 'h' == $tousLesUtilisateurs[$_SESSION['login']]['sexe']) {
+                    && isset($_SESSION['sexe'])
+                    && 'h' == $_SESSION['sexe']) {
               echo 'checked';
             } ?>/>
 
             <label for="sexe_femme">Femme&nbsp;:</label>
             <input type="radio" value="f" name="inscription_sexe" id="sexe_femme" <?php if (isset($_SESSION['login'])
-                    && isset($tousLesUtilisateurs[$_SESSION['login']]['date_naissance'])
-                    && 'f' == $tousLesUtilisateurs[$_SESSION['login']]['sexe']) {
+                    && $_SESSION['sexe']
+                    && 'f' == $_SESSION['sexe']) {
               echo 'checked';
             } ?> />
             <br />
 
             <label for="date_naissance">Date de naissance&nbsp;:</label>
             <input type="date" id="date_naissance" name="inscription_date_naissance"
-                   value="<?php if (isset($_SESSION['login']) && isset($tousLesUtilisateurs[$_SESSION['login']]['date_naissance'])) {
-                     echo $tousLesUtilisateurs[$_SESSION['login']]['date_naissance'];
+                   value="<?php if (isset($_SESSION['login']) && $_SESSION['date_naissance']) {
+                     echo $_SESSION['date_naissance'];
                    } ?>"/> <br />
 
             <input type="submit"

@@ -113,6 +113,11 @@ function modifierProfil($nom, $prenom, $sexe, $date_naissance)
   if (!$ecriture_reussie) {
     throw new ExceptionUtilisateur("erreur d'écriture");
   }
+
+  $_SESSION['nom'] = $nom;
+  $_SESSION['prenom'] = $prenom;
+  $_SESSION['sexe'] = $sexe;
+  $_SESSION['date_naissance'] = $date_naissance;
 }
 
 function deconnecter()
