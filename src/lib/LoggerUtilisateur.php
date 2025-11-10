@@ -25,6 +25,11 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $sexe, $date_nais
   if (0 == strlen($nomUtilisateur)) {
     throw new ExceptionUtilisateur("Le nom d'utilisateur est obligatoire");
   }
+
+  if (0 == strlen($motDePasse)) {
+    throw new ExceptionUtilisateur('Le mot de passe est obligatoire');
+  }
+
   if (!est_nom_utilisateur_valide($nomUtilisateur)) {
     throw new ExceptionUtilisateur("Le nom d'utilisateur est dans un format invalide");
   }
