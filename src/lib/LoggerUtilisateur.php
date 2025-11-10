@@ -104,6 +104,10 @@ function modifierProfil($nom, $prenom, $sexe, $date_naissance)
     throw new ExceptionUtilisateur('Le prénom est dans un format invalide');
   }
 
+  if (!est_sexe_valide($sexe)) {
+    throw new ExceptionUtilisateur('Le sexe '.$sexe.' est incorrect');
+  }
+
   if (!est_date_naissance_valide($date_naissance)) {
     throw new ExceptionUtilisateur('Vous devez avoir plus de 18 ans');
   }
