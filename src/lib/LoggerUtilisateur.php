@@ -56,6 +56,7 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $sexe, $date_nais
     'prenom' => $prenom,
     'sexe' => $sexe,
     'date_naissance' => $date_naissance,
+    'recettesPreferees' => [],
   ];
 
   $ecriture_reussie = Ressource::setUtilisateurs($tousLesUtilisateurs);
@@ -91,6 +92,11 @@ function connecter($nomUtilisateur, $motDePasse)
   $_SESSION['prenom'] = $tousLesUtilisateurs[$nomUtilisateur]['prenom'];
   $_SESSION['sexe'] = $tousLesUtilisateurs[$nomUtilisateur]['sexe'];
   $_SESSION['date_naissance'] = $tousLesUtilisateurs[$nomUtilisateur]['date_naissance'];
+  // Cela permet d'ajouter les recettes préférées de l'utilisateur à la session actuelle. On ne fait pas 'array_merge'
+  // pour ne pas avoir de réindexage. L'opérateur '+' assure l'unicité des indices. Si un indice est présent dans les 2
+  // tableux, il conserve la valeur présente dans le tableau de l'opérande gauche. Mais ici dans notre cas, cela n'importe peu,
+  // deux mêmes éléments ont un même indice.
+  $_SESSION['recettesPreferees'] = $_SESSION['recettesPreferees'] + $tousLesUtilisateurs[$nomUtilisateur]['recettesPreferees'];
 }
 
 function modifierProfil($nom, $prenom, $sexe, $date_naissance)
@@ -131,6 +137,9 @@ function modifierProfil($nom, $prenom, $sexe, $date_naissance)
 
 function deconnecter()
 {
+  $tousLesUtilisateurs = Ressource::getUtilisateurs();
+  $tousLesUtilisateurs[$_SESSION['login']]['recettesPreferees'] = $_SESSION['recettesPreferees'];
+  Ressource::setUtilisateurs($tousLesUtilisateurs);
   unset($_SESSION['login']);
   unset($_SESSION['mot_de_passe']);
 }
