@@ -3,6 +3,9 @@ require_once __DIR__.'/lib/Cocktail.php';
 
 Cocktail\initialiserEnvironnement();
 session_start();
+if (!isset($_SESSION['recettesPreferees'])) {
+  $_SESSION['recettesPreferees'] = [];
+}
 
 if (isset($_GET['recherche'])) {
   $champDeRecherche = $_GET['recherche'];
