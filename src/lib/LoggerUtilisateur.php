@@ -41,6 +41,10 @@ function inscrire($nomUtilisateur, $motDePasse, $nom, $prenom, $sexe, $date_nais
     throw new ExceptionUtilisateur('Le prénom est dans un format invalide');
   }
 
+  if (!est_date_naissance_valide($date_naissance)) {
+    throw new ExceptionUtilisateur('Vous devez avoir plus de 18 ans');
+  }
+
   if (!est_sexe_valide($sexe)) {
     throw new ExceptionUtilisateur('Le sexe "'.$sexe.'" est incorrect');
   }
