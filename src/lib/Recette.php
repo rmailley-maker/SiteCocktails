@@ -159,7 +159,7 @@ class Recette
     if ($detaille) { ?>
       <h2><?php echo $this->getTitre(); ?></h2>
       <?php } else { ?>
-      <a href="?page=navigation&recette=<?php echo $this->indice; ?>&prefere=<?php echo $this->estRecettePreferee; ?>">
+      <a href="?page=navigation&recette=<?php echo $this->indice; ?>" >
       <?php echo $this->getTitre(); ?>
       </a>
 <?php } ?>
