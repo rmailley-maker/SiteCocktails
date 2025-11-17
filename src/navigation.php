@@ -9,10 +9,8 @@ $sousCategories = [];
 // Si il y a l'indice 'recette' dans le tableau $_GET, cela correspond à l'affichage détaillée d'une recette.
 if (isset($_GET['recette'])) {
   try {
-    $estPrefere = false;
-    if (isset($_GET['prefere'])) {
-      $estPrefere = $_GET['prefere'];
-    }
+    // On vérifie si l'indice de la recette est dans le tableau des recettes préférés dans le tableau de session.
+    $estPrefere = isset($_SESSION['recettesPreferees'][$_GET['recette']]);
     $recette = new Recette($_GET['recette'], $estPrefere);
     ?>
     <article>
