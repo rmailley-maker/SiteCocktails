@@ -10,12 +10,10 @@ if (isset($_GET['recherche'])) {
   $champDeRecherche = '';
 }
 
-use Cocktail\Ressource;
-
 require_once __DIR__.'/lib/Cocktail.php';
 
-$reponseRenvoyee = '';
-
+$reponseInscription = '';
+$reponseConnexion = '';
 
 if (isset($_POST['inscrire'])) {
   try {
@@ -29,7 +27,7 @@ if (isset($_POST['inscrire'])) {
     );
     $_SESSION['login'] = $_POST['inscription_login'];
   } catch (Exception $e) {
-    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
+    $reponseInscription = 'Erreur : '.$e->getMessage();
   }
 } elseif (isset($_POST['profil'])) {
   try {
@@ -39,14 +37,15 @@ if (isset($_POST['inscrire'])) {
       $_POST['inscription_sexe'] ?? '',
       $_POST['inscription_date_naissance'] ?? ''
     );
-    $reponseRenvoyee = 'Le profil a bien été modifié';
+    $reponseInscription = 'Le profil a bien été modifié';
   } catch (Exception $e) {
-    $reponseRenvoyee = 'Erreur : '.$e->getMessage();
+    $reponseInscription = 'Erreur : '.$e->getMessage();
   }
 } elseif (isset($_POST['connecter'])) {
   try {
     Cocktail\connecter($_POST['connexion_login'] ?? '', $_POST['connexion_mot_de_passe'] ?? '');
   } catch (Cocktail\ExceptionUtilisateur $e) {
+    $reponseConnexion = 'Erreur : '.$e->getMessage();
   }
 } elseif (isset($_GET['deconnecter'])) {
   Cocktail\deconnecter();

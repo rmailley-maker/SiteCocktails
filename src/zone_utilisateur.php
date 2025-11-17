@@ -13,6 +13,9 @@ if (isset($_SESSION['login'])) {
   echo "<a href='?page=inscription'>M'inscrire</a>";
 }
 
+global $reponseConnexion;
+echo '<p>'.$reponseConnexion.'</p>';
+
 ?>
 
 
