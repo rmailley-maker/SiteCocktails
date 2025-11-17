@@ -161,6 +161,7 @@ article {
 
 form ~ p {
     color: red;
+    font-weight: bold;
 }
 nav > li:last-child {
     display: flex;
@@ -170,4 +171,5 @@ nav > li:last-child {
 
 form[hidden] ~ p {
     color : green;
+    font-weight: bold;
 }
