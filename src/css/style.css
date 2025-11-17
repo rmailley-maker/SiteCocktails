@@ -167,3 +167,7 @@ nav > li:last-child {
     flex-direction: column;
     align-items: center;
 }
+
+form[hidden] ~ p {
+    color : green;
+}
