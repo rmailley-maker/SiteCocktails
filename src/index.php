@@ -57,7 +57,7 @@ if (isset($_POST['inscrire'])) {
 
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
       <title><?php if (isset($_GET['page'])) {
         echo ucfirst($_GET['page']);
