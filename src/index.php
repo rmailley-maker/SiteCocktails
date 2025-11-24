@@ -6,7 +6,6 @@ session_start();
 if (!isset($_SESSION['recettesPreferees'])) {
   $_SESSION['recettesPreferees'] = [];
 }
-
 if (isset($_GET['recherche'])) {
   $champDeRecherche = $_GET['recherche'];
 } else {
@@ -94,7 +93,7 @@ if (isset($_POST['inscrire'])) {
       <nav>
         <ul>
           <li><a href="?page=navigation">Navigation</a></li>
-          <li><a href="?page=recettesPreferees">Recettes</a></li>
+          <li><a href="?page=recettesPreferees">Recettes ❤️</a></li>
           <li>
             <label for="recherche">Recherche&nbsp;:</label>
             <form action="#" method="GET">

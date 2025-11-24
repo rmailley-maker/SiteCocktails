@@ -173,3 +173,12 @@ form[hidden] ~ p {
     color : green;
     font-weight: bold;
 }
+
+fieldset {
+    display: inline-block;
+    text-align: left;
+}
+
+fieldset label, fieldset input {
+    margin : 10px;
+}

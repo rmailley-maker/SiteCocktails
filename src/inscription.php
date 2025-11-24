@@ -21,7 +21,7 @@
               echo $_SESSION['login'];
             } ?>"/> <br />
 
-            <label for="login_mot_de_passe">Mot de passe&nbsp;(obligatoire): </label>
+            <label for="login_mot_de_passe">Mot de passe (obligatoire)&nbsp;: </label>
             <input type="password" id="login_mot_de_passe" name="inscription_mot_de_passe" required
             <?php if (isset($_GET['profil'])) {
               echo 'disabled';
