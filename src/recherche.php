@@ -4,9 +4,7 @@ require_once __DIR__.'/lib/Cocktail.php';
 use Cocktail\ExceptionRechercheCitationNonTerminee;
 use Cocktail\RecetteCorrespondante;
 
-if (!isset($_GET['recherche'])) {
-  $_GET['recherche'] = '';
-}
+$_GET['recherche'] ??= '';
 ?>
   <h1>Recherche de recettes</h1>
   <section>
