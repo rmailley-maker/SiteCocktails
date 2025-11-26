@@ -100,7 +100,7 @@ class Recherche
   }
 
   // Retourne une liste de [string] des noms d'ingrédients non reconnus
-  // (construire un [Ingredient] avec un de ces noms lêverait une exception).
+  // (construire un [Ingredient] avec un de ces noms lèverait une exception).
   public function getChainesNonReconnues()
   {
     return $this->chainesNonReconnues;
