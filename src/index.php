@@ -78,10 +78,8 @@ if (isset($_POST['inscrire'])) {
             $('button').click(function() {
                 const indice = $(this).val();
                 if($(this).text() === coeurPlein) {
-                    console.log("plein");
                     $(this).text(coeurVide);
                 } else {
-                    console.log("vide");
                     $(this).text(coeurPlein);
                 }
 

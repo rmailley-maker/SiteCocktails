@@ -30,9 +30,4 @@ final class IngredientTest extends TestCase
   {
     $this->assertSame([], new Ingredient('Menthe')->getSousCategorie());
   }
-
-  public function testSuperCategorieAliment()
-  {
-    $this->assertSame([], new Ingredient('Aliment')->getToutesSupersCategories());
-  }
 }

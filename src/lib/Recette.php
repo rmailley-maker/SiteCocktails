@@ -85,18 +85,16 @@ class Recette
     return $res;
   }
 
-  // TODO: renommer cela pour éviter de confondre avec getIndice
   /***
    * @return array|mixed de `string` des ingredients de chaque recette
    */
-  public function getIndex()
+  private function getIndex()
   {
     return $this->getInformations('index');
   }
 
   public function getIngredients()
   {
-    // TODO: noms de variables nazes, à changer
     $ingredients = [];
     foreach ($this->getIndex() as $ingredientsDIndex) {
       $ingredients[] = new Ingredient($ingredientsDIndex);
