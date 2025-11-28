@@ -1,12 +1,7 @@
 <?php
-
-// TODO: fusionner dans l'espace de nom Cocktail\LoggerUtilisateur ?
-// TODO: supprimer les globals, créer une méthode dans lib/Ressource.php ?
-
 namespace Cocktail;
 
 require_once __DIR__.'/Exception.php';
-// TODO: supprimer ce fichier "privé".
 require_once __DIR__.'/Ressource.php';
 
 class ExceptionUtilisateur extends Exception\ExceptionCocktail
