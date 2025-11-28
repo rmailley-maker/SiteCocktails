@@ -99,7 +99,6 @@
       echo '<p>Vous êtes connecté</p>';
     } else {
       // TODO : potentiellement trouver une autre manière de faire que le global
-      global $reponseInscription;
       echo '<p>'.$reponseInscription.'</p>';
     } ?>
 </div>
