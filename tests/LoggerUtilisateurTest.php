@@ -152,13 +152,15 @@ final class LoggerUtilisateurTest extends TestCase
     $this->assertFalse(sexe_valide('a'));
   }
 
-  public function testSexeValideSiH() {
-      $this->assertTrue(sexe_valide('h'));
-      $this->assertTrue(sexe_valide('H'));
+  public function testSexeValideSiH()
+  {
+    $this->assertTrue(sexe_valide('h'));
+    $this->assertTrue(sexe_valide('H'));
   }
 
-  public function testSexeValideSiF() {
-      $this->assertTrue(sexe_valide('f'));
-      $this->assertTrue(sexe_valide('F'));
+  public function testSexeValideSiF()
+  {
+    $this->assertTrue(sexe_valide('f'));
+    $this->assertTrue(sexe_valide('F'));
   }
 }

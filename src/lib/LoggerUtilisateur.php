@@ -1,4 +1,5 @@
 <?php
+
 namespace Cocktail;
 
 require_once __DIR__.'/Exception.php';

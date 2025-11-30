@@ -1,3 +1,5 @@
+nom_archive := Mailley.Rudy_Oftinger.Thomas_Rimlinger.Ken
+
 all: fix test
 
 fix:
@@ -8,6 +10,24 @@ test:
 
 check:
 	./vendor/bin/php-cs-fixer check
+
+# Créer une archive pour rendre le projet.
+zip: $(nom_archive).zip
+
+# On crée un repertoire temporaire pour insérer le .git dans l'archive,
+# contournant les limitations de "git archive" et de la commande zip pour
+# l'insertion dans des sous-repertoires. C'est moche mais ça marche...
+$(nom_archive).zip:
+	rm -rf $(nom_archive) $(nom_archive).zip
+	git archive --format=zip --prefix=$(nom_archive)/ HEAD > $(nom_archive).zip
+	mkdir -p $(nom_archive)
+	ln -s ../.git $(nom_archive)/.git
+	zip -r $(nom_archive).zip $(nom_archive)/.git/
+	rm -rf $(nom_archive)
+
+
+zip-check: $(nom_archive).zip
+	unzip -l $(nom_archive).zip
 
 apt-install-system-php:
 	sudo apt install -y php-xml composer
@@ -33,4 +53,4 @@ setup-dev: composer-install-dev-deps set-php-dev-env
 setup-deb-dev: apt-install-system-php setup-dev
 
 .PHONY: all fix test check apt-install-system-php composer-install-dev-deps \
-	set-php-dev-env setup-dev setup-deb-dev set-php-no-env
+	set-php-dev-env setup-dev setup-deb-dev set-php-no-env zip zip-check
