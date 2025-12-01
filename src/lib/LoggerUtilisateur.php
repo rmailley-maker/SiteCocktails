@@ -96,7 +96,8 @@ function connecter($nomUtilisateur, $motDePasse)
   // pour ne pas avoir de réindexage. L'opérateur '+' assure l'unicité des indices. Si un indice est présent dans les 2
   // tableux, il conserve la valeur présente dans le tableau de l'opérande gauche. Mais ici dans notre cas, cela n'importe peu,
   // deux mêmes éléments ont un même indice.
-  $_SESSION['recettesPreferees'] = $_SESSION['recettesPreferees'] + $tousLesUtilisateurs[$nomUtilisateur]['recettesPreferees'];
+  unset($_SESSION['recettesPreferees']);
+  $_SESSION['recettesPreferees'] = $tousLesUtilisateurs[$nomUtilisateur]['recettesPreferees'];
 }
 
 function modifierProfil($nom, $prenom, $sexe, $date_naissance)
