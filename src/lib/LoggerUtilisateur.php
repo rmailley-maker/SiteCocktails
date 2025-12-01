@@ -92,10 +92,8 @@ function connecter($nomUtilisateur, $motDePasse)
   $_SESSION['prenom'] = $tousLesUtilisateurs[$nomUtilisateur]['prenom'];
   $_SESSION['sexe'] = $tousLesUtilisateurs[$nomUtilisateur]['sexe'];
   $_SESSION['date_naissance'] = $tousLesUtilisateurs[$nomUtilisateur]['date_naissance'];
-  // Cela permet d'ajouter les recettes préférées de l'utilisateur à la session actuelle. On ne fait pas 'array_merge'
-  // pour ne pas avoir de réindexage. L'opérateur '+' assure l'unicité des indices. Si un indice est présent dans les 2
-  // tableux, il conserve la valeur présente dans le tableau de l'opérande gauche. Mais ici dans notre cas, cela n'importe peu,
-  // deux mêmes éléments ont un même indice.
+  // Dès que l'utilisateur se connecte, on supprimer d'abord toutes les recettes préférées stockées dans la variable de session.
+  // Ensuiste, on transverse dans le tableau des recettes préférée de la variable de session toutes les recettes préférées de l'utilisateur
   unset($_SESSION['recettesPreferees']);
   $_SESSION['recettesPreferees'] = $tousLesUtilisateurs[$nomUtilisateur]['recettesPreferees'];
 }
